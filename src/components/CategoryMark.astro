@@ -1,0 +1,18 @@
+---
+import { categoryLabel, CATEGORY_COLORS } from '../lib/format';
+
+interface Props {
+  category: string;
+  class?: string;
+}
+const { category, class: className } = Astro.props;
+const color = CATEGORY_COLORS[category] ?? 'var(--color-ink-faint)';
+---
+
+<span class:list={['inline-flex items-center gap-1.5 text-sm', className]}>
+  <span
+    class="inline-block h-2 w-2 shrink-0 rounded-full"
+    style={`background-color: ${color}`}
+    aria-hidden="true"></span>
+  {categoryLabel(category)}
+</span>

@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import CategoryMark from '../../components/CategoryMark.astro';
+import { allItems, allCategories } from '../../data/registry';
+import { countByCategory } from '../../lib/counts';
+import { categoryLabel } from '../../lib/format';
+import { pageUrl } from '../../lib/url';
+import { SNAPSHOT_LABEL } from '../../config';
+
+const counts = countByCategory(allItems);
+const rows = allCategories
+  .map((slug) => {
+    const items = allItems.filter((i) => i.category === slug);
+    const states = new Set(items.flatMap((i) => i.states));
+    return {
+      slug,
+      label: categoryLabel(slug),
+      count: counts.get(slug) ?? 0,
+      states: states.size,
+    };
+  })
+  .sort((a, b) => b.count - a.count);
+---
+
+<Base
+  title="Categories"
+  description={`Registered Geographical Indications of India by product category — ${rows.map((r) => r.label).join(', ')}. Registry data through ${SNAPSHOT_LABEL}.`}
+>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <header class="max-w-3xl">
+      <p class="overline">Atlas</p>
+      <h1 class="mt-2 text-3xl">Categories</h1>
+      <p class="mt-3 text-ink-soft">
+        The registry assigns each Geographical Indication a class of goods.
+        Category names here are lightly normalized for browsing (for example,
+        “Agriculture” and “Agricultural” are grouped); each entry's page shows
+        the official value as printed.
+      </p>
+    </header>
+
+    <ul class="mt-8 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
+      {
+        rows.map((r) => (
+          <li>
+            <a
+              href={pageUrl(`/categories/${r.slug}`)}
+              class="block h-full border border-line bg-panel p-5 no-underline hover:border-line-strong"
+            >
+              <span class="flex items-baseline justify-between">
+                <CategoryMark
+                  category={r.slug}
+                  class="font-serif !text-xl text-ink"
+                />
+                <span class="tnum text-sm text-ink-soft">
+                  {r.count} entries
+                </span>
+              </span>
+              <span class="mt-2 block text-xs text-ink-soft">
+                Across {r.states} states and union territories
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

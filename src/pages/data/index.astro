@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import { pageUrl, withBase } from '../../lib/url';
+import { pipelineStats } from '../../data/registry';
+import { SNAPSHOT_LABEL, SOURCE_TITLE, GITHUB_REPO_URL } from '../../config';
+
+const downloads = [
+  {
+    href: withBase('/data/gi-items.json'),
+    name: 'gi-items.json',
+    desc: 'Full normalized dataset — every record with raw values preserved, parsed fields, quality flags, and source page numbers.',
+  },
+  {
+    href: withBase('/data/gi-items.csv'),
+    name: 'gi-items.csv',
+    desc: 'Flattened CSV of the same records (lists joined with semicolons), for spreadsheets.',
+  },
+  {
+    href: withBase('/data/stats.json'),
+    name: 'stats.json',
+    desc: 'Precomputed statistics: per-state and per-category counts, filing-year histogram, and the counting rules used.',
+  },
+  {
+    href: withBase('/data/data-quality-report.json'),
+    name: 'data-quality-report.json',
+    desc: 'Every record flagged for review, with the reason.',
+  },
+  {
+    href: withBase('/data/manual-corrections.json'),
+    name: 'manual-corrections.json',
+    desc: 'The documented corrections applied on top of the raw extraction (currently none).',
+  },
+];
+---
+
+<Base
+  title="Data"
+  description={`Download the normalized dataset of India's ${pipelineStats.totalItems} registered Geographical Indications as JSON or CSV, with data dictionary, quality report, and methodology.`}
+>
+  <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <p class="overline">Open data</p>
+    <h1 class="mt-2 text-3xl sm:text-4xl">The dataset</h1>
+    <p class="mt-4 leading-relaxed text-ink-soft">
+      Everything this site shows is generated from one normalized dataset of
+      {pipelineStats.totalItems} records, derived from <em>{SOURCE_TITLE}</em>
+      (snapshot current through {SNAPSHOT_LABEL}). Download it below; raw
+      values are preserved in every record so you can audit each
+      normalization.
+    </p>
+
+    <h2 class="mt-8 text-2xl">Downloads</h2>
+    <ul class="mt-4 list-none space-y-3 p-0">
+      {
+        downloads.map((d) => (
+          <li class="border border-line bg-panel p-4">
+            <a
+              href={d.href}
+              class="tnum font-semibold text-clay underline underline-offset-4"
+            >
+              {d.name}
+            </a>
+            <p class="mt-1 text-sm text-ink-soft">{d.desc}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 class="mt-10 text-2xl">The source PDF</h2>
+    <p class="mt-2 leading-relaxed">
+      The original registry PDF is not redistributed here because IP India
+      does not state explicit reuse terms. The repository's
+      <code>data/raw/README.md</code> records where to download it officially,
+      along with its SHA-256 checksum so you can verify you have the same
+      snapshot.
+    </p>
+
+    <h2 class="mt-10 text-2xl">Documentation</h2>
+    <ul class="mt-3 list-disc pl-6 leading-relaxed">
+      <li>
+        <a
+          href={pageUrl('/methodology')}
+          class="text-clay underline underline-offset-4">Methodology</a
+        > — every normalization rule, in plain language.
+      </li>
+      <li>
+        <a
+          href={`${GITHUB_REPO_URL}/blob/main/docs/data-dictionary.md`}
+          class="text-clay underline underline-offset-4"
+          rel="external">Data dictionary</a
+        > — field-by-field reference for the JSON and CSV.
+      </li>
+      <li>
+        <a
+          href={GITHUB_REPO_URL}
+          class="text-clay underline underline-offset-4"
+          rel="external">Repository</a
+        > — extraction pipeline, validation, and issue templates for
+        corrections.
+      </li>
+    </ul>
+
+    <p class="mt-10 border-l-2 border-line-strong pl-3 text-sm text-ink-soft">
+      License: the normalized dataset compilation is released under CC0; the
+      underlying facts come from the official registry. See
+      <a href={pageUrl('/sources')} class="underline underline-offset-4"
+        >sources &amp; licenses</a
+      >.
+    </p>
+  </div>
+</Base>

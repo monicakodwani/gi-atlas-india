@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allItems, allStates } from '../../data/registry';
+import { countByState, multiStateItems } from '../../lib/counts';
+import { categoryLabel } from '../../lib/format';
+import { pageUrl } from '../../lib/url';
+import { slugify } from '../../lib/slug';
+import { SNAPSHOT_LABEL } from '../../config';
+
+const counts = countByState(allItems);
+const multiCount = multiStateItems(allItems).length;
+
+const stateRows = allStates.map((state) => {
+  const items = allItems.filter((i) => i.states.includes(state));
+  const catCounts = new Map<string, number>();
+  for (const i of items)
+    catCounts.set(i.category, (catCounts.get(i.category) ?? 0) + 1);
+  const topCategories = [...catCounts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3);
+  return {
+    name: state,
+    slug: slugify(state),
+    count: counts.get(state) ?? 0,
+    topCategories,
+  };
+});
+---
+
+<Base
+  title="States and union territories"
+  description={`Geographical Indications of India by state and union territory — ${allStates.length} states and territories represented in the registry, data through ${SNAPSHOT_LABEL}.`}
+>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <header class="max-w-3xl">
+      <p class="overline">Atlas</p>
+      <h1 class="mt-2 text-3xl">States and union territories</h1>
+      <p class="mt-3 text-ink-soft">
+        {allStates.length} states and union territories are associated with
+        registered Geographical Indications in the source registry, current
+        through {SNAPSHOT_LABEL}.
+      </p>
+      <p class="mt-2 text-sm text-ink-faint">
+        Counting note: each entry counts once for every state it is associated
+        with, so the {multiCount} multi-state entries appear under each of
+        their states. See <a
+          href={pageUrl('/methodology')}
+          class="underline underline-offset-4">methodology</a
+        >. Prefer a map? <a
+          href={pageUrl('/map')}
+          class="underline underline-offset-4">Browse the state map</a
+        >.
+      </p>
+    </header>
+
+    <ul class="mt-8 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        stateRows.map((s) => (
+          <li>
+            <a
+              href={pageUrl(`/states/${s.slug}`)}
+              class="block h-full border border-line bg-panel p-4 no-underline hover:border-line-strong"
+            >
+              <span class="flex items-baseline justify-between gap-2">
+                <span class="font-serif text-lg text-ink">{s.name}</span>
+                <span class="tnum text-sm text-ink-soft">
+                  {s.count} {s.count === 1 ? 'entry' : 'entries'}
+                </span>
+              </span>
+              <span class="mt-2 block text-xs text-ink-soft">
+                {s.topCategories
+                  .map(([cat, n]) => `${categoryLabel(cat)} ${n}`)
+                  .join(' · ')}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

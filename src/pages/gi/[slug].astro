@@ -1,0 +1,411 @@
+---
+import Base from '../../layouts/Base.astro';
+import CategoryMark from '../../components/CategoryMark.astro';
+import GiCard from '../../components/GiCard.astro';
+import { allItems, itemBySlug, relatedItems } from '../../data/registry';
+import {
+  profileFor,
+  hasCompleteProfile,
+  hasPublishableContent,
+  displayableImages,
+} from '../../data/enrichment';
+import { pageUrl } from '../../lib/url';
+import { formatDate, categoryLabel } from '../../lib/format';
+import { slugify } from '../../lib/slug';
+import {
+  SNAPSHOT_LABEL,
+  SOURCE_TITLE,
+  SOURCE_PAGE_URL,
+  GITHUB_REPO_URL,
+} from '../../config';
+
+export function getStaticPaths() {
+  return allItems.map((item) => ({ params: { slug: item.slug } }));
+}
+
+const { slug } = Astro.params;
+const item = itemBySlug.get(slug!);
+if (!item) throw new Error(`No GI record for slug: ${slug}`);
+
+const profile = profileFor(item.slug);
+const publishable = hasPublishableContent(item.slug);
+const complete = hasCompleteProfile(item.slug);
+const images = profile ? displayableImages(profile) : [];
+
+/** Logo registrations that point at this entry as their base. */
+const logoChildren = allItems.filter(
+  (other) => other.possibleBaseEntrySlug === item.slug,
+);
+const baseEntry = item.possibleBaseEntrySlug
+  ? itemBySlug.get(item.possibleBaseEntrySlug)
+  : undefined;
+
+const related = relatedItems(item, 6);
+
+const reportUrl =
+  `${GITHUB_REPO_URL}/issues/new?labels=data-error&template=data-error.yml` +
+  `&title=${encodeURIComponent(`Data correction: ${item.name} (Sl.No. ${item.serialNumber})`)}`;
+
+const description =
+  `${item.name} — a registered Geographical Indication (${categoryLabel(item.category)}) ` +
+  `associated with ${item.states.join(', ') || 'India'}. ` +
+  `Application ${item.applicationNumberRaw}, registry data as of ${SNAPSHOT_LABEL}.`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'GI Atlas of India', item: new URL(pageUrl('/'), Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'Explore', item: new URL(pageUrl('/explore'), Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: item.name },
+  ],
+};
+---
+
+<Base title={item.name} description={description} jsonLd={jsonLd}>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <nav aria-label="Breadcrumb" class="text-sm text-ink-soft">
+      <ol class="flex flex-wrap gap-1">
+        <li><a href={pageUrl('/')} class="hover:underline">Atlas</a> /</li>
+        <li>
+          <a href={pageUrl('/explore')} class="hover:underline">Explore</a> /
+        </li>
+        <li aria-current="page" class="text-ink">{item.name}</li>
+      </ol>
+    </nav>
+
+    <header class="mt-6 max-w-3xl">
+      <p class="overline">
+        Geographical Indication · Sl.&nbsp;No.&nbsp;{item.serialNumber}
+      </p>
+      <h1 class="mt-2 text-3xl leading-tight sm:text-4xl">{item.name}</h1>
+      <p class="mt-3 text-lg text-ink-soft">
+        {
+          item.states.length > 0
+            ? item.states.map((state, i) => (
+                <>
+                  {i > 0 && ', '}
+                  <a
+                    href={pageUrl(`/states/${slugify(state)}`)}
+                    class="underline decoration-line underline-offset-4 hover:text-ink"
+                  >
+                    {state}
+                  </a>
+                </>
+              ))
+            : item.stateRaw
+        }
+      </p>
+      <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <a
+          href={pageUrl(`/categories/${item.category}`)}
+          class="no-underline hover:underline hover:underline-offset-4"
+        >
+          <CategoryMark category={item.category} />
+        </a>
+        {
+          item.scope === 'multi-state' && (
+            <span class="border border-line px-1.5 py-0.5 text-xs text-indigo">
+              Multi-state
+            </span>
+          )
+        }
+        {
+          item.isLogoRegistration && (
+            <span class="border border-line px-1.5 py-0.5 text-xs text-ink-soft">
+              Logo registration
+            </span>
+          )
+        }
+        {
+          complete && (
+            <span class="border border-turmeric/60 px-1.5 py-0.5 text-xs text-turmeric">
+              Editorial profile
+            </span>
+          )
+        }
+      </div>
+    </header>
+
+    <div class="mt-10 grid gap-10 lg:grid-cols-[2fr_1fr]">
+      <div>
+        <section aria-labelledby="registry-record">
+          <h2 id="registry-record" class="overline">Registry record</h2>
+          <dl
+            class="mt-3 grid grid-cols-1 gap-x-8 gap-y-4 border border-line bg-panel p-5 sm:grid-cols-2"
+          >
+            <div>
+              <dt class="text-xs text-ink-faint">Application number</dt>
+              <dd class="tnum mt-0.5">{item.applicationNumberRaw}</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-ink-faint">Status</dt>
+              <dd class="mt-0.5">{item.statusRaw}</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-ink-faint">
+                Date of filing (not the registration date)
+              </dt>
+              <dd class="tnum mt-0.5">
+                {
+                  item.filingDates.length > 0
+                    ? item.filingDates.map((d) => formatDate(d)).join(' · ')
+                    : `As printed: “${item.filingDateRaw}” (could not be parsed)`
+                }
+              </dd>
+            </div>
+            <div>
+              <dt class="text-xs text-ink-faint">Goods (official value)</dt>
+              <dd class="mt-0.5">{item.categoryRaw}</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-ink-faint">Category (normalized)</dt>
+              <dd class="mt-0.5">{categoryLabel(item.category)}</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-ink-faint">
+                State / geographical scope (official value)
+              </dt>
+              <dd class="mt-0.5">{item.stateRaw.replace(/\n/g, ' ')}</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-ink-faint">Scope (normalized)</dt>
+              <dd class="mt-0.5">
+                {
+                  item.scope === 'multi-state'
+                    ? 'Multi-state — associated with more than one state or union territory'
+                    : 'Single state or union territory'
+                }
+              </dd>
+            </div>
+            <div>
+              <dt class="text-xs text-ink-faint">Registry serial number</dt>
+              <dd class="tnum mt-0.5">{item.serialNumber}</dd>
+            </div>
+          </dl>
+          {
+            item.dataQuality.requiresReview && (
+              <p class="mt-3 border-l-2 border-turmeric pl-3 text-sm text-ink-soft">
+                <strong class="font-semibold text-ink">Data note:</strong> this
+                record is flagged in our{' '}
+                <a href={pageUrl('/data')} class="underline underline-offset-4">
+                  data-quality report
+                </a>{' '}
+                ({item.dataQuality.notes.join('; ')}). Values are shown exactly
+                as printed in the source.
+              </p>
+            )
+          }
+        </section>
+
+        {
+          (baseEntry || logoChildren.length > 0) && (
+            <section aria-labelledby="logo-rel" class="mt-8">
+              <h2 id="logo-rel" class="overline">
+                Related registration
+              </h2>
+              <div class="mt-3 space-y-2 text-sm">
+                {baseEntry && (
+                  <p>
+                    This appears to be the logo registration corresponding to{' '}
+                    <a
+                      href={pageUrl(`/gi/${baseEntry.slug}`)}
+                      class="text-clay underline underline-offset-4"
+                    >
+                      {baseEntry.name}
+                    </a>{' '}
+                    (App.&nbsp;No.&nbsp;{baseEntry.applicationNumberRaw}). The
+                    two rows are kept as separate records, as in the registry.
+                  </p>
+                )}
+                {logoChildren.map((child) => (
+                  <p>
+                    A separate logo registration,{' '}
+                    <a
+                      href={pageUrl(`/gi/${child.slug}`)}
+                      class="text-clay underline underline-offset-4"
+                    >
+                      {child.name}
+                    </a>{' '}
+                    (App.&nbsp;No.&nbsp;{child.applicationNumberRaw}), appears
+                    to correspond to this entry.
+                  </p>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        <section aria-labelledby="editorial" class="mt-8">
+          <h2 id="editorial" class="overline">Editorial profile</h2>
+          {
+            publishable && profile ? (
+              <div class="mt-3 space-y-4 text-[0.95rem] leading-relaxed">
+                {profile.shortSummary && <p>{profile.shortSummary}</p>}
+                <dl class="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
+                  {profile.alternateNames.length > 0 && (
+                    <div>
+                      <dt class="text-xs text-ink-faint">Also known as</dt>
+                      <dd>{profile.alternateNames.join(', ')}</dd>
+                    </div>
+                  )}
+                  {profile.region && (
+                    <div>
+                      <dt class="text-xs text-ink-faint">Region</dt>
+                      <dd>{profile.region}</dd>
+                    </div>
+                  )}
+                  {profile.material && (
+                    <div>
+                      <dt class="text-xs text-ink-faint">Material</dt>
+                      <dd>{profile.material}</dd>
+                    </div>
+                  )}
+                  {profile.technique && (
+                    <div>
+                      <dt class="text-xs text-ink-faint">Technique</dt>
+                      <dd>{profile.technique}</dd>
+                    </div>
+                  )}
+                </dl>
+                {profile.culturalContext && <p>{profile.culturalContext}</p>}
+                {profile.productionNotes && <p>{profile.productionNotes}</p>}
+                {profile.sources.length > 0 && (
+                  <div>
+                    <h3 class="text-xs text-ink-faint">Editorial sources</h3>
+                    <ul class="mt-1 list-inside list-disc text-sm">
+                      {profile.sources.map((s) => (
+                        <li>
+                          <a
+                            href={s.url}
+                            class="underline underline-offset-4"
+                            rel="external"
+                          >
+                            {s.title}
+                          </a>{' '}
+                          <span class="text-ink-faint">
+                            (accessed {s.accessed})
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <p class="mt-3 text-sm text-ink-soft">
+                Editorial profile not yet added. The registry record above is
+                the authoritative content of this page.{' '}
+                <a
+                  href={`${GITHUB_REPO_URL}/blob/main/docs/editorial-guide.md`}
+                  class="underline underline-offset-4"
+                  rel="external"
+                >
+                  Contribute a researched profile
+                </a>
+                .
+              </p>
+            )
+          }
+          {
+            images.length > 0 && (
+              <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                {images.map((img) => (
+                  <figure class="border border-line bg-panel p-2">
+                    <img
+                      src={img.src}
+                      alt={img.alt}
+                      loading="lazy"
+                      class="max-w-full"
+                    />
+                    <figcaption class="mt-1 text-xs text-ink-faint">
+                      {img.creator} ·{' '}
+                      <a
+                        href={img.licenseUrl}
+                        class="underline"
+                        rel="external license"
+                      >
+                        {img.license}
+                      </a>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            )
+          }
+        </section>
+
+        {
+          related.length > 0 && (
+            <section aria-labelledby="related" class="mt-10">
+              <h2 id="related" class="overline">
+                Related entries
+              </h2>
+              <div class="mt-3 grid gap-4 sm:grid-cols-2">
+                {related.map((r) => (
+                  <GiCard item={r} hasProfile={hasCompleteProfile(r.slug)} />
+                ))}
+              </div>
+            </section>
+          )
+        }
+      </div>
+
+      <aside class="space-y-6">
+        <div class="border border-line bg-parchment/60 p-5 text-sm">
+          <h2 class="overline">Source</h2>
+          <p class="mt-2 leading-relaxed">
+            This entry appears in the registered GI applications list current
+            through {SNAPSHOT_LABEL}, published by the Geographical
+            Indications Registry (IP India).
+          </p>
+          <dl class="tnum mt-3 space-y-1 text-xs text-ink-soft">
+            <div>
+              <dt class="inline font-semibold">Document:</dt>
+              <dd class="inline">{SOURCE_TITLE}</dd>
+            </div>
+            <div>
+              <dt class="inline font-semibold">Page:</dt>
+              <dd class="inline">{item.source.page}</dd>
+            </div>
+            <div>
+              <dt class="inline font-semibold">Record ID:</dt>
+              <dd class="inline">{item.id}</dd>
+            </div>
+          </dl>
+          <p class="mt-3 text-xs leading-relaxed text-ink-soft">
+            Filing date is the date the application was filed, not the date
+            registration was granted. Consult the{' '}
+            <a
+              href={SOURCE_PAGE_URL}
+              class="underline underline-offset-4"
+              rel="external"
+            >
+              official registry
+            </a>{' '}
+            for legal use.
+          </p>
+        </div>
+
+        <div class="border border-line p-5 text-sm">
+          <h2 class="overline">Cite this entry</h2>
+          <p class="mt-2 text-xs leading-relaxed text-ink-soft">
+            “{item.name}.” In <em>{SOURCE_TITLE}</em>, Geographical
+            Indications Registry, IP India, p.&nbsp;{item.source.page}.
+            Presented by GI Atlas of India.
+          </p>
+        </div>
+
+        <div class="text-sm">
+          <a
+            href={reportUrl}
+            class="text-clay underline underline-offset-4"
+            rel="external"
+          >
+            Report a correction for this entry
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

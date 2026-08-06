@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allCollections } from '../../data/collections';
+import { pageUrl } from '../../lib/url';
+import { SNAPSHOT_LABEL } from '../../config';
+---
+
+<Base
+  title="Collections"
+  description={`Curated thematic collections of India's registered Geographical Indications: ${allCollections.map((c) => c.title).join(', ')}.`}
+>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <header class="max-w-3xl">
+      <p class="overline">Atlas</p>
+      <h1 class="mt-2 text-3xl">Collections</h1>
+      <p class="mt-3 text-ink-soft">
+        Thematic paths through the registry, current through {SNAPSHOT_LABEL}.
+        Each collection states how its entries were selected — some are
+        computed directly from registry metadata, others are maintained by
+        hand from the registered names.
+      </p>
+    </header>
+
+    <ul class="mt-8 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
+      {
+        allCollections.map((c) => (
+          <li>
+            <a
+              href={pageUrl(`/collections/${c.slug}`)}
+              class="block h-full border border-line bg-panel p-5 no-underline hover:border-line-strong"
+            >
+              <span class="flex items-baseline justify-between gap-3">
+                <span class="font-serif text-xl text-ink">{c.title}</span>
+                <span class="tnum shrink-0 text-sm text-ink-soft">
+                  {c.members.length} entries
+                </span>
+              </span>
+              <span class="mt-2 block text-sm leading-relaxed text-ink-soft">
+                {c.description}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

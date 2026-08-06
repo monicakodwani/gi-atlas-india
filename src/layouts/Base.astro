@@ -46,9 +46,11 @@ const canonical = Astro.site
     {
       jsonLd && (
         <script
+          is:inline
           type="application/ld+json"
           set:html={JSON.stringify(jsonLd)}
         />
+
       )
     }
   </head>

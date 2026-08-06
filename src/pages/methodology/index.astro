@@ -1,0 +1,243 @@
+---
+import Base from '../../layouts/Base.astro';
+import { pageUrl } from '../../lib/url';
+import {
+  SNAPSHOT_LABEL,
+  SOURCE_TITLE,
+  SOURCE_PAGE_URL,
+  GITHUB_REPO_URL,
+} from '../../config';
+import { pipelineStats } from '../../data/registry';
+---
+
+<Base
+  title="Methodology"
+  description="How GI Atlas of India extracts, normalizes, and validates data from the official GI Registry list — including category and state normalization, multi-state handling, and known limitations."
+>
+  <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <p class="overline">Methodology</p>
+    <h1 class="mt-2 text-3xl sm:text-4xl">Data methodology</h1>
+    <p class="mt-4 text-ink-soft">
+      Plain-language documentation of where the data comes from and every
+      transformation applied to it. The pipeline code itself is open — see the
+      <a
+        href={GITHUB_REPO_URL}
+        class="text-clay underline underline-offset-4"
+        rel="external">repository</a
+      >.
+    </p>
+
+    <div class="mt-8 space-y-8 leading-relaxed">
+      <section>
+        <h2 class="text-2xl">Purpose</h2>
+        <p class="mt-2">
+          To make the official list of India's registered Geographical
+          Indications easy to browse, search, and study — without altering
+          what the registry actually says.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl">Source</h2>
+        <p class="mt-2">
+          The single source for registry data is <em>{SOURCE_TITLE}</em>, a
+          PDF published by the Geographical Indications Registry and linked
+          from
+          <a
+            href={SOURCE_PAGE_URL}
+            class="text-clay underline underline-offset-4"
+            rel="external">IP India's Part A register page</a
+          >. It is a snapshot current through <strong>{SNAPSHOT_LABEL}</strong>
+          with {pipelineStats.totalItems} numbered rows and seven columns:
+          serial number, application number, name, status, date of filing,
+          goods, and state. The table was extracted programmatically
+          (pdfplumber) and the verbatim extraction is preserved unchanged;
+          every downstream value can be traced to a source page number.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl">Filing date is not registration date</h2>
+        <p class="mt-2">
+          The source lists each entry's <strong>date of filing</strong> — the
+          date the application was submitted. It does not state when
+          registration was granted. This site therefore always labels dates as
+          filing dates, and "newest entries" means most recently
+          <em>filed</em>. Some entries carry two filing dates where two
+          applications were combined; both are shown.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl">Category normalization</h2>
+        <p class="mt-2">
+          The registry's goods column uses slightly inconsistent spellings.
+          For browsing, values are grouped as follows, and each entry's page
+          always shows the official value as printed:
+        </p>
+        <ul class="mt-2 list-disc pl-6">
+          <li>"Agricultural" and "Agriculture" → <strong>Agricultural</strong></li>
+          <li>"Food Stuff" and "Food stuff" → <strong>Food Stuff</strong></li>
+          <li>"Handicraft" → <strong>Handicraft</strong></li>
+          <li>"Manufactured" → <strong>Manufactured</strong></li>
+          <li>"Natural" → <strong>Natural</strong></li>
+        </ul>
+        <p class="mt-2">
+          Normalized labels are conveniences for navigation, not legal
+          terminology.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl">State normalization</h2>
+        <p class="mt-2">
+          State values are normalized against the current official names of
+          Indian states and union territories: capitalization is fixed
+          ("Uttar pradesh" → Uttar Pradesh), evident typos are resolved
+          ("Uttar Predesh" → Uttar Pradesh; "Uttarkhand" → Uttarakhand),
+          historical or variant names map to current ones ("Pondicherry" →
+          Puducherry, "Tamilnadu" → Tamil Nadu, "Jammu &amp; Kashmir" → Jammu
+          and Kashmir, "Ladakh (UT)" → Ladakh), and the pre-2020 union
+          territories "Dadara &amp; Nagar Haveli" and "Daman Diu" map to the
+          merged UT "Dadra and Nagar Haveli and Daman and Diu".
+          <strong>GI names themselves are never rewritten</strong> — an entry
+          registered as "Orissa Pattachitra" keeps that name even though the
+          state is listed as Odisha.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl">Multi-state entries</h2>
+        <p class="mt-2">
+          The registry lists entries spanning several states under
+          "India (State A, State B, …)". These are parsed into their component
+          states and marked <em>multi-state</em>
+          ({pipelineStats.multiStateItems} entries). Wherever this site counts
+          entries per state, <strong>a multi-state entry counts once for each
+          associated state</strong> — so state counts sum to more than the
+          total number of entries. Every page displaying such counts states
+          this rule.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl">Logo registrations</h2>
+        <p class="mt-2">
+          Some rows are separate registrations of a GI's logo
+          ({pipelineStats.logoRegistrations} entries, detected from the word
+          "Logo" in the registered name). They are kept as their own records —
+          never merged into the word-mark registration, because they have
+          their own application numbers. Where a matching base entry exists,
+          the two pages link to each other as a navigational aid, clearly
+          labelled as an apparent relationship.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl">Apparent duplicates are retained</h2>
+        <p class="mt-2">
+          A few names appear twice with different application numbers and
+          filing dates (for example, three Bihar crafts filed in 2006 and
+          again in 2015). Because the registry lists them as separate rows
+          with distinct application numbers, this atlas keeps them as separate
+          records. Records are never merged unless there is a documented
+          reason.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl">Corrections</h2>
+        <p class="mt-2">
+          The verbatim extraction is never edited. Corrections are recorded in
+          a public
+          <a
+            href={pageUrl('/data')}
+            class="text-clay underline underline-offset-4">corrections file</a
+          > — each with the record, field, original value, corrected value,
+          reason, source page, and date — and applied on top during
+          normalization. Values the pipeline cannot confidently interpret
+          (for example the filing date printed as "03.012.2024", or one
+          printed as a date in 2027) are <em>flagged, not guessed</em>: the
+          entry shows the value exactly as printed, with a data note.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl">Editorial enrichment is separate</h2>
+        <p class="mt-2">
+          Registry-derived fields and editorial content are stored and
+          displayed separately. Editorial profiles (histories, materials,
+          techniques) are written by hand with cited sources and appear only
+          once researched; most entries currently show "Editorial profile not
+          yet added". Nothing editorial is generated automatically.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl">Map limitations</h2>
+        <p class="mt-2">
+          The map shades whole states by their count of associated entries.
+          It does <strong>not</strong> show actual production areas, district
+          boundaries, or the legally defined geographical area of any GI. See
+          <a
+            href={pageUrl('/sources')}
+            class="text-clay underline underline-offset-4"
+            >sources</a
+          > for boundary data provenance; boundaries are illustrative, not
+          authoritative.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl">Known data-quality issues</h2>
+        <ul class="mt-2 list-disc pl-6">
+          <li>
+            {pipelineStats.itemsRequiringReview} of
+            {pipelineStats.totalItems} records carry review flags, published in
+            the
+            <a
+              href={pageUrl('/data')}
+              class="text-clay underline underline-offset-4"
+              >data-quality report</a
+            >.
+          </li>
+          <li>
+            One filing date is printed as "03.012.2024" (Surat Cut Diamond)
+            and one as "27.02.2027" (Uttarakhand Bedu) — both impossible or
+            ambiguous, both left unparsed and flagged.
+          </li>
+          <li>
+            Three Bihar craft names appear twice with different application
+            numbers; retained as separate records (see above).
+          </li>
+          <li>
+            Some multi-state rows have minor punctuation errors in the source
+            (a missing closing parenthesis, inconsistent joiners); the parser
+            handles these and the raw value is always preserved.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-2xl">Updating the data</h2>
+        <p class="mt-2">
+          When the registry publishes a newer list, the new PDF is added
+          alongside the old snapshot (never overwriting it), the pipeline is
+          re-run, and the snapshot date shown across the site changes. The
+          process is documented in the repository
+          (<code>docs/update-process.md</code>).
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl">Reporting a correction</h2>
+        <p class="mt-2">
+          Every entry page has a "Report a correction" link that opens a
+          pre-filled issue in the repository. Corrections are verified against
+          the source PDF before being applied, and the correction log is
+          public.
+        </p>
+      </section>
+    </div>
+  </div>
+</Base>

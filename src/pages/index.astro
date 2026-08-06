@@ -1,17 +1,268 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE_SUBTITLE, SNAPSHOT_LABEL } from '../config';
+import CategoryMark from '../components/CategoryMark.astro';
+import GiCard from '../components/GiCard.astro';
+import { allItems, allStates, allCategories, dataMode } from '../data/registry';
+import { hasCompleteProfile } from '../data/enrichment';
+import { collectionBySlug } from '../data/collections';
+import {
+  countByState,
+  countByCategory,
+  filingYearRange,
+  multiStateItems,
+} from '../lib/counts';
+import { categoryLabel } from '../lib/format';
+import { pageUrl } from '../lib/url';
+import { slugify } from '../lib/slug';
+import { SITE_SUBTITLE, SNAPSHOT_LABEL, SOURCE_TITLE } from '../config';
+
+const stateCounts = countByState(allItems);
+const categoryCounts = countByCategory(allItems);
+const years = filingYearRange(allItems);
+const multiCount = multiStateItems(allItems).length;
+
+const categoryRows = allCategories
+  .map((slug) => ({ slug, count: categoryCounts.get(slug) ?? 0 }))
+  .sort((a, b) => b.count - a.count);
+
+const topStates = [...stateCounts.entries()]
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .slice(0, 12);
+
+const featured = collectionBySlug.get('textile-traditions');
+
+const newest = [...allItems]
+  .filter((i) => i.primaryFilingDate)
+  .sort((a, b) => b.primaryFilingDate!.localeCompare(a.primaryFilingDate!))
+  .slice(0, 6);
 ---
 
 <Base title="" description={SITE_SUBTITLE}>
-  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-    <h1 class="text-4xl">GI Atlas of India</h1>
-    <p class="mt-4 max-w-2xl text-ink-soft">{SITE_SUBTITLE}</p>
-    <p class="tnum mt-2 text-sm text-ink-soft">
-      Registry data current through {SNAPSHOT_LABEL}
-    </p>
-    <p class="mt-8 text-sm text-ink-faint">
-      Foundation build — catalog pages arrive in the next phase.
-    </p>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <!-- ── Hero ── -->
+    <section class="border-b border-line py-12 sm:py-16">
+      <div class="max-w-3xl">
+        <p class="overline">
+          {dataMode === 'sample' && 'Development sample · '}An independent
+          reference atlas
+        </p>
+        <h1 class="mt-3 text-4xl sm:text-5xl">GI Atlas of India</h1>
+        <p class="mt-4 text-lg leading-relaxed text-ink-soft">
+          {SITE_SUBTITLE} — every entry in the official registered
+          applications list, browsable by state, category, and year.
+        </p>
+        <form
+          action={pageUrl('/explore')}
+          method="get"
+          role="search"
+          class="mt-6 flex max-w-xl"
+        >
+          <label for="home-search" class="sr-only"
+            >Search Geographical Indications</label
+          >
+          <input
+            id="home-search"
+            type="search"
+            name="q"
+            placeholder="Search by name, state, or application number…"
+            class="w-full border border-line-strong bg-panel px-3 py-2 text-base placeholder:text-ink-faint"
+          />
+          <button
+            type="submit"
+            class="shrink-0 border border-l-0 border-line-strong bg-ink px-4 py-2 text-sm font-semibold text-paper hover:bg-indigo-deep"
+          >
+            Search
+          </button>
+        </form>
+        <p class="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+          <a
+            href={pageUrl('/explore')}
+            class="text-clay underline underline-offset-4"
+            >Explore all {allItems.length} entries</a
+          >
+          <a
+            href={pageUrl('/map')}
+            class="text-clay underline underline-offset-4">Browse the map</a
+          >
+        </p>
+        <p class="tnum mt-6 inline-block border border-line bg-parchment/60 px-2 py-1 text-xs text-ink-soft">
+          Registry data current through {SNAPSHOT_LABEL}
+        </p>
+      </div>
+    </section>
+
+    <!-- ── Atlas overview ── -->
+    <section aria-labelledby="overview" class="border-b border-line py-10">
+      <h2 id="overview" class="sr-only">Atlas overview</h2>
+      <dl class="grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3 lg:grid-cols-6">
+        <div class="bg-panel p-4">
+          <dt class="text-xs text-ink-faint">Registry entries</dt>
+          <dd class="tnum mt-1 font-serif text-3xl">{allItems.length}</dd>
+        </div>
+        <div class="bg-panel p-4">
+          <dt class="text-xs text-ink-faint">States &amp; union territories</dt>
+          <dd class="tnum mt-1 font-serif text-3xl">{allStates.length}</dd>
+        </div>
+        <div class="bg-panel p-4">
+          <dt class="text-xs text-ink-faint">Categories</dt>
+          <dd class="tnum mt-1 font-serif text-3xl">{allCategories.length}</dd>
+        </div>
+        <div class="bg-panel p-4">
+          <dt class="text-xs text-ink-faint">Earliest filing year</dt>
+          <dd class="tnum mt-1 font-serif text-3xl">{years?.min ?? '—'}</dd>
+        </div>
+        <div class="bg-panel p-4">
+          <dt class="text-xs text-ink-faint">Most recent filing year</dt>
+          <dd class="tnum mt-1 font-serif text-3xl">{years?.max ?? '—'}</dd>
+        </div>
+        <div class="bg-panel p-4">
+          <dt class="text-xs text-ink-faint">Multi-state entries</dt>
+          <dd class="tnum mt-1 font-serif text-3xl">{multiCount}</dd>
+        </div>
+      </dl>
+      <p class="mt-2 text-xs text-ink-faint">
+        Figures are generated from the normalized dataset — see the
+        <a href={pageUrl('/methodology')} class="underline underline-offset-4"
+          >methodology</a
+        >.
+      </p>
+    </section>
+
+    <!-- ── Browse by category ── -->
+    <section aria-labelledby="by-category" class="border-b border-line py-10">
+      <p class="overline">Browse</p>
+      <h2 id="by-category" class="mt-1 text-2xl">By category</h2>
+      <ul class="mt-4 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-3 lg:grid-cols-5">
+        {
+          categoryRows.map((c) => (
+            <li>
+              <a
+                href={pageUrl(`/categories/${c.slug}`)}
+                class="flex items-baseline justify-between gap-2 border border-line bg-panel px-4 py-3 no-underline hover:border-line-strong"
+              >
+                <CategoryMark category={c.slug} class="text-ink" />
+                <span class="tnum text-sm text-ink-soft">{c.count}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- ── Browse by state ── -->
+    <section aria-labelledby="by-state" class="border-b border-line py-10">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <p class="overline">Browse</p>
+          <h2 id="by-state" class="mt-1 text-2xl">By state</h2>
+        </div>
+        <p class="text-sm">
+          <a
+            href={pageUrl('/map')}
+            class="text-clay underline underline-offset-4">View as a map</a
+          >
+          <span class="text-ink-faint">·</span>
+          <a
+            href={pageUrl('/states')}
+            class="text-clay underline underline-offset-4"
+            >All {allStates.length} states &amp; territories</a
+          >
+        </p>
+      </div>
+      <ul class="mt-4 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 lg:grid-cols-4">
+        {
+          topStates.map(([state, count]) => (
+            <li>
+              <a
+                href={pageUrl(`/states/${slugify(state)}`)}
+                class="flex items-baseline justify-between gap-2 border border-line bg-panel px-4 py-3 text-sm no-underline hover:border-line-strong"
+              >
+                <span class="text-ink">{state}</span>
+                <span class="tnum text-ink-soft">{count}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- ── Featured collection ── -->
+    {
+      featured && (
+        <section aria-labelledby="featured" class="border-b border-line py-10">
+          <p class="overline">Featured collection</p>
+          <h2 id="featured" class="mt-1 text-2xl">
+            <a
+              href={pageUrl(`/collections/${featured.slug}`)}
+              class="text-ink no-underline hover:text-clay hover:underline hover:underline-offset-4"
+            >
+              {featured.title}
+            </a>
+          </h2>
+          <p class="mt-2 max-w-2xl text-ink-soft">
+            {featured.description} {featured.members.length} entries.
+          </p>
+          <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.members.slice(0, 6).map((item) => (
+              <GiCard item={item} hasProfile={hasCompleteProfile(item.slug)} />
+            ))}
+          </div>
+          <p class="mt-4 text-sm">
+            <a
+              href={pageUrl('/collections')}
+              class="text-clay underline underline-offset-4"
+            >
+              All collections
+            </a>
+          </p>
+        </section>
+      )
+    }
+
+    <!-- ── Recently filed ── -->
+    <section aria-labelledby="recent" class="border-b border-line py-10">
+      <p class="overline">From the registry</p>
+      <h2 id="recent" class="mt-1 text-2xl">Most recently filed</h2>
+      <p class="mt-2 max-w-2xl text-sm text-ink-soft">
+        Ordered by date of filing — the date an application was submitted,
+        which is not the date registration was granted.
+      </p>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          newest.map((item) => (
+            <GiCard item={item} hasProfile={hasCompleteProfile(item.slug)} />
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- ── About ── -->
+    <section aria-labelledby="about-atlas" class="py-10">
+      <p class="overline">About</p>
+      <h2 id="about-atlas" class="mt-1 text-2xl">An independent atlas</h2>
+      <p class="mt-3 max-w-3xl leading-relaxed text-ink-soft">
+        GI Atlas of India is an independent educational project presenting the
+        contents of the official list <em>{SOURCE_TITLE}</em> published by the
+        Geographical Indications Registry (IP India). It is not affiliated
+        with or endorsed by the Government of India, and official records
+        should be consulted for legal, regulatory, or commercial use.
+      </p>
+      <p class="mt-3 text-sm">
+        <a
+          href={pageUrl('/about')}
+          class="text-clay underline underline-offset-4">About the project</a
+        >
+        <span class="text-ink-faint">·</span>
+        <a
+          href={pageUrl('/methodology')}
+          class="text-clay underline underline-offset-4">Methodology</a
+        >
+        <span class="text-ink-faint">·</span>
+        <a
+          href={pageUrl('/data')}
+          class="text-clay underline underline-offset-4">Download the data</a
+        >
+      </p>
+    </section>
   </div>
 </Base>

@@ -1,0 +1,59 @@
+---
+import type { GiItem } from '../data/types';
+import { pageUrl } from '../lib/url';
+import { formatDate, stateList } from '../lib/format';
+import CategoryMark from './CategoryMark.astro';
+
+interface Props {
+  item: GiItem;
+  /** Set when the entry has a real editorial profile. */
+  hasProfile?: boolean;
+}
+const { item, hasProfile = false } = Astro.props;
+---
+
+<article class="border border-line bg-panel p-4">
+  <h3 class="font-serif text-lg leading-snug">
+    <a
+      href={pageUrl(`/gi/${item.slug}`)}
+      class="text-ink no-underline hover:text-clay hover:underline hover:underline-offset-4"
+    >
+      {item.name}
+    </a>
+  </h3>
+  <p class="mt-1 text-sm text-ink-soft">{stateList(item.states)}</p>
+  <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-ink-soft">
+    <CategoryMark category={item.category} />
+    {
+      item.primaryFilingDate && (
+        <span class="tnum text-sm">
+          Filed {formatDate(item.primaryFilingDate)}
+        </span>
+      )
+    }
+    <span class="tnum text-sm">
+      App.&nbsp;No.&nbsp;{item.applicationNumberRaw}
+    </span>
+  </div>
+  {
+    (item.scope === 'multi-state' || item.isLogoRegistration || hasProfile) && (
+      <div class="mt-2 flex flex-wrap gap-2 text-xs">
+        {item.scope === 'multi-state' && (
+          <span class="border border-line px-1.5 py-0.5 text-indigo">
+            Multi-state
+          </span>
+        )}
+        {item.isLogoRegistration && (
+          <span class="border border-line px-1.5 py-0.5 text-ink-soft">
+            Logo registration
+          </span>
+        )}
+        {hasProfile && (
+          <span class="border border-turmeric/60 px-1.5 py-0.5 text-turmeric">
+            Editorial profile
+          </span>
+        )}
+      </div>
+    )
+  }
+</article>

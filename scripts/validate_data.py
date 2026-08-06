@@ -153,10 +153,16 @@ def main() -> None:
     if COLLECTIONS.exists():
         collections = json.loads(COLLECTIONS.read_text())["collections"]
         for coll in collections:
-            missing = [s for s in coll.get("memberSlugs", []) if s not in slug_set]
-            check(not missing,
-                  f"Collection '{coll['slug']}': all member slugs resolve "
-                  f"(missing: {missing or 'none'})")
+            selection = coll.get("selection", {})
+            if selection.get("type") == "manual":
+                members = selection.get("memberSlugs", [])
+                missing = [s for s in members if s not in slug_set]
+                check(not missing,
+                      f"Collection '{coll['slug']}': all {len(members)} member "
+                      f"slugs resolve (missing: {missing or 'none'})")
+            else:
+                check(selection.get("type") in {"categories", "multi-state", "state"},
+                      f"Collection '{coll['slug']}': known selection type")
     else:
         warnings.append("src/data/collections.json not present yet")
 

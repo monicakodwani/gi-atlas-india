@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro';
+import { pageUrl } from '../../lib/url';
+import { SOURCE_TITLE, SOURCE_PAGE_URL, GITHUB_REPO_URL } from '../../config';
+---
+
+<Base
+  title="Sources & licenses"
+  description="Sources, licenses, and attribution for GI Atlas of India — registry data, map boundaries, typefaces, and code."
+>
+  <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <p class="overline">Attribution</p>
+    <h1 class="mt-2 text-3xl sm:text-4xl">Sources, licenses &amp; credits</h1>
+
+    <div class="mt-8 space-y-8 leading-relaxed">
+      <section>
+        <h2 class="text-2xl">Registry data</h2>
+        <p class="mt-2">
+          <em>{SOURCE_TITLE}</em> — published by the Geographical Indications
+          Registry, Intellectual Property India, Government of India, and
+          linked from the
+          <a
+            href={SOURCE_PAGE_URL}
+            class="text-clay underline underline-offset-4"
+            rel="external">official Part A register page</a
+          >. Downloaded 6 August 2026; SHA-256 checksum and full provenance
+          are recorded in the repository (<code>data/raw/</code>). The PDF is
+          not redistributed here because IP India does not state explicit
+          reuse terms; the repository documents how to obtain it. Facts
+          themselves (names, numbers, dates) are not subject to copyright.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl">Map boundary data</h2>
+        <p class="mt-2">
+          State and union territory boundaries on the
+          <a href={pageUrl('/map')} class="text-clay underline underline-offset-4"
+            >map page</a
+          > come from an openly licensed GeoJSON source documented in
+          <code>docs/map-data.md</code> and in <code>public/maps/</code>
+          alongside the file itself, including source, license, download date,
+          and any transformations. Boundaries are simplified and illustrative
+          — they are not authoritative representations of India's borders,
+          and they do not depict the legal production area of any GI.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl">Photographs &amp; images</h2>
+        <p class="mt-2">
+          The atlas displays only images whose license and attribution are
+          complete and verified — creator, source, license, and license URL
+          are recorded per image and shown beside it. No images are scraped
+          from search engines, and AI-generated images are never used as
+          documentary depictions of real crafts or products. At launch the
+          site uses no photographs.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl">Typefaces</h2>
+        <ul class="mt-2 list-disc pl-6">
+          <li>
+            <strong>Source Serif 4</strong> — © Adobe, SIL Open Font License
+            1.1, self-hosted via Fontsource.
+          </li>
+          <li>
+            <strong>Inter</strong> — © Rasmus Andersson, SIL Open Font
+            License 1.1, self-hosted via Fontsource.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-2xl">Code &amp; dataset licensing</h2>
+        <p class="mt-2">
+          The site's source code is MIT-licensed. The normalized dataset is
+          published under CC0 to the extent the compilation is ours — the
+          underlying facts originate from the official registry. Editorial
+          text, when present, is CC BY 4.0 with individual authorship
+          recorded. Photographs and map data carry their own licenses as
+          noted above. Details in the
+          <a
+            href={GITHUB_REPO_URL}
+            class="text-clay underline underline-offset-4"
+            rel="external">repository</a
+          >.
+        </p>
+      </section>
+    </div>
+  </div>
+</Base>

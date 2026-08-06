@@ -1,0 +1,118 @@
+---
+import Base from '../../layouts/Base.astro';
+import GiCard from '../../components/GiCard.astro';
+import { allItems, allCategories } from '../../data/registry';
+import { hasCompleteProfile } from '../../data/enrichment';
+import { filingYearRange } from '../../lib/counts';
+import { categoryLabel } from '../../lib/format';
+import { pageUrl } from '../../lib/url';
+import { slugify } from '../../lib/slug';
+import { SNAPSHOT_LABEL } from '../../config';
+
+export function getStaticPaths() {
+  return allCategories.map((category) => ({ params: { category } }));
+}
+
+const { category } = Astro.params;
+const label = categoryLabel(category!);
+const items = allItems.filter((i) => i.category === category);
+
+const stateCounts = new Map<string, number>();
+for (const i of items)
+  for (const s of i.states) stateCounts.set(s, (stateCounts.get(s) ?? 0) + 1);
+const stateRows = [...stateCounts.entries()].sort((a, b) => b[1] - a[1]);
+const maxStateCount = stateRows[0]?.[1] ?? 1;
+
+const years = filingYearRange(items);
+const rawValues = [...new Set(items.map((i) => i.categoryRaw.trim()))].sort();
+---
+
+<Base
+  title={`${label} — Geographical Indications`}
+  description={`${items.length} registered Geographical Indications in the ${label} category across ${stateRows.length} states. Registry data through ${SNAPSHOT_LABEL}.`}
+>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <nav aria-label="Breadcrumb" class="text-sm text-ink-soft">
+      <ol class="flex flex-wrap gap-1">
+        <li><a href={pageUrl('/')} class="hover:underline">Atlas</a> /</li>
+        <li>
+          <a href={pageUrl('/categories')} class="hover:underline">Categories</a>
+          /
+        </li>
+        <li aria-current="page" class="text-ink">{label}</li>
+      </ol>
+    </nav>
+
+    <header class="mt-6 max-w-3xl">
+      <p class="overline">Category</p>
+      <h1 class="mt-2 text-3xl sm:text-4xl">{label}</h1>
+      <p class="mt-3 text-ink-soft">
+        {items.length} entries in the registry are classed as
+        {' '}{rawValues.join(' or ')} goods, across {stateRows.length} states and
+        union territories, with filings from {years ? `${years.min} to ${years.max}` : '—'}.
+      </p>
+      <p class="mt-2 text-sm text-ink-faint">
+        “{label}” is a normalized browsing label
+        {
+          rawValues.length > 1 &&
+            ` grouping the official values ${rawValues.map((v) => `“${v}”`).join(' and ')}`
+        }; each entry's page shows its official goods value as printed. Normalized
+        labels are not legal substitutes for official terminology.
+      </p>
+    </header>
+
+    <section aria-labelledby="dist" class="mt-8 max-w-3xl">
+      <h2 id="dist" class="overline">State distribution</h2>
+      <table class="mt-3 w-full border-collapse text-sm">
+        <caption class="sr-only">
+          Number of {label} entries per state or union territory
+        </caption>
+        <tbody>
+          {
+            stateRows.map(([state, n]) => (
+              <tr class="border-b border-line">
+                <th scope="row" class="w-48 py-1.5 pr-3 text-left font-normal">
+                  <a
+                    href={pageUrl(`/states/${slugify(state)}`)}
+                    class="underline decoration-line underline-offset-4 hover:text-ink"
+                  >
+                    {state}
+                  </a>
+                </th>
+                <td class="py-1.5">
+                  <div class="flex items-center gap-2">
+                    <div
+                      class="h-2.5 bg-line-strong"
+                      style={`width: ${Math.max(2, (n / maxStateCount) * 100)}%`}
+                      aria-hidden="true"
+                    />
+                    <span class="tnum text-xs text-ink-soft">{n}</span>
+                  </div>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="entries" class="mt-10">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-t border-line-strong pt-4">
+        <h2 id="entries" class="text-2xl">All {label} entries</h2>
+        <a
+          href={`${pageUrl('/explore')}?category=${category}`}
+          class="text-sm text-clay underline underline-offset-4"
+        >
+          Search within this category
+        </a>
+      </div>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          items.map((item) => (
+            <GiCard item={item} hasProfile={hasCompleteProfile(item.slug)} />
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</Base>
