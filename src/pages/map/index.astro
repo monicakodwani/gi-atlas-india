@@ -1,0 +1,125 @@
+---
+import Base from '../../layouts/Base.astro';
+import MapApp from '../../components/map/MapApp';
+import { allItems, allStates } from '../../data/registry';
+import { countByState } from '../../lib/counts';
+import { basePath, pageUrl } from '../../lib/url';
+import { slugify } from '../../lib/slug';
+import { SNAPSHOT_LABEL } from '../../config';
+
+const countsMap = countByState(allItems);
+const counts = Object.fromEntries(countsMap.entries());
+const slugs = Object.fromEntries(allStates.map((s) => [s, slugify(s)]));
+
+const tableRows = allStates
+  .map((state) => ({
+    name: state,
+    slug: slugify(state),
+    count: countsMap.get(state) ?? 0,
+  }))
+  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+---
+
+<Base
+  title="Map"
+  description={`Map of India's registered Geographical Indications by state — ${allItems.length} entries across ${allStates.length} states and union territories, registry data through ${SNAPSHOT_LABEL}.`}
+>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <header class="max-w-3xl">
+      <p class="overline">Atlas</p>
+      <h1 class="mt-2 text-3xl">The state map</h1>
+      <p class="mt-3 text-ink-soft">
+        States and union territories shaded by their number of associated
+        entries in the registry, current through {SNAPSHOT_LABEL}. Select a
+        state for its page.
+      </p>
+      <p class="mt-2 text-sm text-ink-faint">
+        The map shows <strong>state associations from the registry</strong>,
+        not the exact production area of any GI. Multi-state entries count
+        once for every associated state. Boundaries are simplified and
+        illustrative — see notes below the map.
+      </p>
+    </header>
+
+    <div class="mt-8">
+      <MapApp
+        client:only="react"
+        base={basePath()}
+        counts={counts}
+        slugs={slugs}
+        snapshotLabel={SNAPSHOT_LABEL}
+      />
+      <noscript>
+        <p class="border border-line bg-panel p-4 text-sm">
+          The interactive map needs JavaScript — the table below lists the
+          same information.
+        </p>
+      </noscript>
+    </div>
+
+    <section aria-labelledby="map-table" class="mt-10 max-w-3xl">
+      <h2 id="map-table" class="text-2xl">The same data as a table</h2>
+      <table class="mt-4 w-full border-collapse text-sm">
+        <caption class="sr-only">
+          Registered GI entries per state or union territory
+        </caption>
+        <thead>
+          <tr class="border-b border-line-strong text-left">
+            <th scope="col" class="py-2 pr-4 font-semibold"
+              >State or union territory</th
+            >
+            <th scope="col" class="py-2 font-semibold">Associated entries</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            tableRows.map((row) => (
+              <tr class="border-b border-line">
+                <th scope="row" class="py-2 pr-4 text-left font-normal">
+                  <a
+                    href={pageUrl(`/states/${row.slug}`)}
+                    class="text-clay underline underline-offset-4"
+                  >
+                    {row.name}
+                  </a>
+                </th>
+                <td class="tnum py-2">{row.count}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="map-notes" class="mt-10 max-w-3xl text-sm leading-relaxed text-ink-soft">
+      <h2 id="map-notes" class="text-2xl text-ink">Boundary notes</h2>
+      <ul class="mt-3 list-disc space-y-2 pl-6">
+        <li>
+          Boundary data: DataMeet India community maps (CC BY 4.0),
+          simplified for the web. Boundaries are illustrative and not
+          authoritative.
+        </li>
+        <li>
+          The boundary file predates the 2019 creation of Ladakh as a
+          separate union territory, so the map shades the combined former
+          state of Jammu &amp; Kashmir with the summed entries of
+          <a
+            href={pageUrl('/states/jammu-and-kashmir')}
+            class="underline underline-offset-4">Jammu and Kashmir</a
+          > and
+          <a href={pageUrl('/states/ladakh')} class="underline underline-offset-4"
+            >Ladakh</a
+          >. No boundary was invented.
+        </li>
+        <li>
+          Dadra &amp; Nagar Haveli and Daman &amp; Diu appear as two pre-2020
+          polygons; both represent the merged union territory.
+        </li>
+        <li>
+          Chandigarh and Lakshadweep have no associated entries in this
+          registry snapshot.
+        </li>
+      </ul>
+    </section>
+  </div>
+</Base>
