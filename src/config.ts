@@ -9,7 +9,7 @@
  * repository, so a fork works without edits.
  */
 
-export const GITHUB_USERNAME = 'USERNAME';
+export const GITHUB_USERNAME = 'monicakodwani';
 export const REPO_NAME = 'gi-atlas-india';
 
 /** Resolved at build time; CI wins over the constants above. */

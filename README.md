@@ -26,7 +26,7 @@ pipeline · Vitest + unittest · GitHub Actions → GitHub Pages.
 ## Local setup
 
 ```bash
-git clone https://github.com/USERNAME/gi-atlas-india.git
+git clone https://github.com/monicakodwani/gi-atlas-india.git
 cd gi-atlas-india
 npm install
 npm run dev          # http://localhost:4321/gi-atlas-india/
@@ -81,13 +81,14 @@ Methodology page.
 
 Short version (full guide: [docs/deployment.md](docs/deployment.md)):
 
-1. Edit `src/config.ts` → `GITHUB_USERNAME = 'your-username'`.
+1. The GitHub username is configured in `src/config.ts` as
+   `GITHUB_USERNAME = 'monicakodwani'`.
 2. Create an **empty** GitHub repository named `gi-atlas-india` (no README
    or license — they exist locally). Then:
 
    ```bash
    git branch -M main
-   git remote add origin https://github.com/USERNAME/gi-atlas-india.git
+   git remote add origin https://github.com/monicakodwani/gi-atlas-india.git
    git push -u origin main
    ```
 
@@ -95,7 +96,7 @@ Short version (full guide: [docs/deployment.md](docs/deployment.md)):
 4. The **Deploy to GitHub Pages** workflow runs on every push to `main`
    (or manually via Actions → Run workflow). It validates the dataset,
    builds, and deploys.
-5. The site appears at `https://USERNAME.github.io/gi-atlas-india/`.
+5. The site appears at `https://monicakodwani.github.io/gi-atlas-india/`.
 
 A custom domain can be added later without code changes beyond a base-path
 switch — see the deployment guide.
