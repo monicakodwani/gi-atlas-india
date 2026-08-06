@@ -1,0 +1,545 @@
+{
+  "snapshotDate": "2025-12-31",
+  "sourceTitle": "Details of GI Applications Registered as on December 31, 2025",
+  "totalItems": 684,
+  "totalStates": 34,
+  "totalUnionTerritories": 6,
+  "totalCategories": 5,
+  "multiStateItems": 17,
+  "logoRegistrations": 32,
+  "itemsRequiringReview": 5,
+  "earliestFilingYear": 2003,
+  "latestFilingYear": 2025,
+  "filingYearHistogram": {
+    "2003": 3,
+    "2004": 14,
+    "2005": 20,
+    "2006": 32,
+    "2007": 42,
+    "2008": 27,
+    "2009": 36,
+    "2010": 29,
+    "2011": 15,
+    "2012": 15,
+    "2013": 32,
+    "2014": 28,
+    "2015": 33,
+    "2016": 19,
+    "2017": 15,
+    "2018": 26,
+    "2019": 35,
+    "2020": 43,
+    "2021": 53,
+    "2022": 129,
+    "2023": 35,
+    "2024": 8,
+    "2025": 1
+  },
+  "categories": [
+    {
+      "slug": "handicraft",
+      "label": "Handicraft",
+      "count": 375,
+      "statesRepresented": 31
+    },
+    {
+      "slug": "agricultural",
+      "label": "Agricultural",
+      "count": 225,
+      "statesRepresented": 31
+    },
+    {
+      "slug": "food-stuff",
+      "label": "Food Stuff",
+      "count": 54,
+      "statesRepresented": 18
+    },
+    {
+      "slug": "manufactured",
+      "label": "Manufactured",
+      "count": 27,
+      "statesRepresented": 15
+    },
+    {
+      "slug": "natural",
+      "label": "Natural",
+      "count": 3,
+      "statesRepresented": 3
+    }
+  ],
+  "states": [
+    {
+      "name": "Andaman and Nicobar Islands",
+      "slug": "andaman-and-nicobar-islands",
+      "isUnionTerritory": true,
+      "count": 7,
+      "multiStateCount": 0,
+      "categories": {
+        "agricultural": 2,
+        "handicraft": 4,
+        "manufactured": 1
+      },
+      "minFilingYear": 2022,
+      "maxFilingYear": 2023
+    },
+    {
+      "name": "Andhra Pradesh",
+      "slug": "andhra-pradesh",
+      "isUnionTerritory": false,
+      "count": 22,
+      "multiStateCount": 2,
+      "categories": {
+        "agricultural": 3,
+        "food-stuff": 3,
+        "handicraft": 16
+      },
+      "minFilingYear": 2005,
+      "maxFilingYear": 2023
+    },
+    {
+      "name": "Arunachal Pradesh",
+      "slug": "arunachal-pradesh",
+      "isUnionTerritory": false,
+      "count": 21,
+      "multiStateCount": 2,
+      "categories": {
+        "agricultural": 5,
+        "food-stuff": 1,
+        "handicraft": 12,
+        "manufactured": 3
+      },
+      "minFilingYear": 2012,
+      "maxFilingYear": 2023
+    },
+    {
+      "name": "Assam",
+      "slug": "assam",
+      "isUnionTerritory": false,
+      "count": 42,
+      "multiStateCount": 2,
+      "categories": {
+        "agricultural": 12,
+        "food-stuff": 3,
+        "handicraft": 23,
+        "manufactured": 4
+      },
+      "minFilingYear": 2006,
+      "maxFilingYear": 2022
+    },
+    {
+      "name": "Bihar",
+      "slug": "bihar",
+      "isUnionTerritory": false,
+      "count": 16,
+      "multiStateCount": 0,
+      "categories": {
+        "agricultural": 6,
+        "food-stuff": 1,
+        "handicraft": 9
+      },
+      "minFilingYear": 2005,
+      "maxFilingYear": 2021
+    },
+    {
+      "name": "Chhattisgarh",
+      "slug": "chhattisgarh",
+      "isUnionTerritory": false,
+      "count": 7,
+      "multiStateCount": 0,
+      "categories": {
+        "agricultural": 2,
+        "handicraft": 5
+      },
+      "minFilingYear": 2007,
+      "maxFilingYear": 2019
+    },
+    {
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "slug": "dadra-and-nagar-haveli-and-daman-and-diu",
+      "isUnionTerritory": true,
+      "count": 1,
+      "multiStateCount": 1,
+      "categories": {
+        "handicraft": 1
+      },
+      "minFilingYear": 2011,
+      "maxFilingYear": 2011
+    },
+    {
+      "name": "Delhi",
+      "slug": "delhi",
+      "isUnionTerritory": true,
+      "count": 1,
+      "multiStateCount": 1,
+      "categories": {
+        "agricultural": 1
+      },
+      "minFilingYear": 2008,
+      "maxFilingYear": 2008
+    },
+    {
+      "name": "Goa",
+      "slug": "goa",
+      "isUnionTerritory": false,
+      "count": 15,
+      "multiStateCount": 0,
+      "categories": {
+        "agricultural": 12,
+        "food-stuff": 2,
+        "manufactured": 1
+      },
+      "minFilingYear": 2007,
+      "maxFilingYear": 2023
+    },
+    {
+      "name": "Gujarat",
+      "slug": "gujarat",
+      "isUnionTerritory": false,
+      "count": 30,
+      "multiStateCount": 1,
+      "categories": {
+        "agricultural": 4,
+        "handicraft": 24,
+        "natural": 1,
+        "manufactured": 1
+      },
+      "minFilingYear": 2007,
+      "maxFilingYear": 2023
+    },
+    {
+      "name": "Haryana",
+      "slug": "haryana",
+      "isUnionTerritory": false,
+      "count": 2,
+      "multiStateCount": 2,
+      "categories": {
+        "agricultural": 1,
+        "handicraft": 1
+      },
+      "minFilingYear": 2005,
+      "maxFilingYear": 2008
+    },
+    {
+      "name": "Himachal Pradesh",
+      "slug": "himachal-pradesh",
+      "isUnionTerritory": false,
+      "count": 11,
+      "multiStateCount": 1,
+      "categories": {
+        "agricultural": 3,
+        "handicraft": 7,
+        "manufactured": 1
+      },
+      "minFilingYear": 2004,
+      "maxFilingYear": 2019
+    },
+    {
+      "name": "Jammu and Kashmir",
+      "slug": "jammu-and-kashmir",
+      "isUnionTerritory": true,
+      "count": 25,
+      "multiStateCount": 1,
+      "categories": {
+        "agricultural": 5,
+        "food-stuff": 2,
+        "handicraft": 18
+      },
+      "minFilingYear": 2005,
+      "maxFilingYear": 2023
+    },
+    {
+      "name": "Jharkhand",
+      "slug": "jharkhand",
+      "isUnionTerritory": false,
+      "count": 1,
+      "multiStateCount": 0,
+      "categories": {
+        "handicraft": 1
+      },
+      "minFilingYear": 2019,
+      "maxFilingYear": 2019
+    },
+    {
+      "name": "Karnataka",
+      "slug": "karnataka",
+      "isUnionTerritory": false,
+      "count": 49,
+      "multiStateCount": 4,
+      "categories": {
+        "handicraft": 21,
+        "agricultural": 24,
+        "food-stuff": 1,
+        "manufactured": 3
+      },
+      "minFilingYear": 2004,
+      "maxFilingYear": 2022
+    },
+    {
+      "name": "Kerala",
+      "slug": "kerala",
+      "isUnionTerritory": false,
+      "count": 41,
+      "multiStateCount": 4,
+      "categories": {
+        "agricultural": 23,
+        "food-stuff": 2,
+        "handicraft": 16
+      },
+      "minFilingYear": 2003,
+      "maxFilingYear": 2022
+    },
+    {
+      "name": "Ladakh",
+      "slug": "ladakh",
+      "isUnionTerritory": true,
+      "count": 4,
+      "multiStateCount": 0,
+      "categories": {
+        "agricultural": 2,
+        "handicraft": 2
+      },
+      "minFilingYear": 2020,
+      "maxFilingYear": 2021
+    },
+    {
+      "name": "Madhya Pradesh",
+      "slug": "madhya-pradesh",
+      "isUnionTerritory": false,
+      "count": 30,
+      "multiStateCount": 3,
+      "categories": {
+        "agricultural": 7,
+        "food-stuff": 3,
+        "handicraft": 19,
+        "manufactured": 1
+      },
+      "minFilingYear": 2004,
+      "maxFilingYear": 2025
+    },
+    {
+      "name": "Maharashtra",
+      "slug": "maharashtra",
+      "isUnionTerritory": false,
+      "count": 55,
+      "multiStateCount": 3,
+      "categories": {
+        "handicraft": 14,
+        "agricultural": 38,
+        "food-stuff": 2,
+        "manufactured": 1
+      },
+      "minFilingYear": 2004,
+      "maxFilingYear": 2024
+    },
+    {
+      "name": "Manipur",
+      "slug": "manipur",
+      "isUnionTerritory": false,
+      "count": 7,
+      "multiStateCount": 1,
+      "categories": {
+        "agricultural": 4,
+        "handicraft": 3
+      },
+      "minFilingYear": 2011,
+      "maxFilingYear": 2017
+    },
+    {
+      "name": "Meghalaya",
+      "slug": "meghalaya",
+      "isUnionTerritory": false,
+      "count": 8,
+      "multiStateCount": 0,
+      "categories": {
+        "agricultural": 3,
+        "handicraft": 4,
+        "manufactured": 1
+      },
+      "minFilingYear": 2013,
+      "maxFilingYear": 2023
+    },
+    {
+      "name": "Mizoram",
+      "slug": "mizoram",
+      "isUnionTerritory": false,
+      "count": 7,
+      "multiStateCount": 0,
+      "categories": {
+        "agricultural": 2,
+        "handicraft": 5
+      },
+      "minFilingYear": 2012,
+      "maxFilingYear": 2018
+    },
+    {
+      "name": "Nagaland",
+      "slug": "nagaland",
+      "isUnionTerritory": false,
+      "count": 5,
+      "multiStateCount": 1,
+      "categories": {
+        "agricultural": 4,
+        "handicraft": 1
+      },
+      "minFilingYear": 2007,
+      "maxFilingYear": 2018
+    },
+    {
+      "name": "Odisha",
+      "slug": "odisha",
+      "isUnionTerritory": false,
+      "count": 27,
+      "multiStateCount": 1,
+      "categories": {
+        "agricultural": 5,
+        "food-stuff": 5,
+        "handicraft": 16,
+        "manufactured": 1
+      },
+      "minFilingYear": 2004,
+      "maxFilingYear": 2022
+    },
+    {
+      "name": "Puducherry",
+      "slug": "puducherry",
+      "isUnionTerritory": true,
+      "count": 2,
+      "multiStateCount": 0,
+      "categories": {
+        "handicraft": 2
+      },
+      "minFilingYear": 2010,
+      "maxFilingYear": 2010
+    },
+    {
+      "name": "Punjab",
+      "slug": "punjab",
+      "isUnionTerritory": false,
+      "count": 2,
+      "multiStateCount": 2,
+      "categories": {
+        "agricultural": 1,
+        "handicraft": 1
+      },
+      "minFilingYear": 2005,
+      "maxFilingYear": 2008
+    },
+    {
+      "name": "Rajasthan",
+      "slug": "rajasthan",
+      "isUnionTerritory": false,
+      "count": 22,
+      "multiStateCount": 1,
+      "categories": {
+        "handicraft": 18,
+        "agricultural": 2,
+        "food-stuff": 1,
+        "natural": 1
+      },
+      "minFilingYear": 2004,
+      "maxFilingYear": 2023
+    },
+    {
+      "name": "Sikkim",
+      "slug": "sikkim",
+      "isUnionTerritory": false,
+      "count": 4,
+      "multiStateCount": 1,
+      "categories": {
+        "agricultural": 2,
+        "manufactured": 2
+      },
+      "minFilingYear": 2012,
+      "maxFilingYear": 2022
+    },
+    {
+      "name": "Tamil Nadu",
+      "slug": "tamil-nadu",
+      "isUnionTerritory": false,
+      "count": 76,
+      "multiStateCount": 2,
+      "categories": {
+        "agricultural": 25,
+        "food-stuff": 9,
+        "handicraft": 40,
+        "manufactured": 2
+      },
+      "minFilingYear": 2004,
+      "maxFilingYear": 2023
+    },
+    {
+      "name": "Telangana",
+      "slug": "telangana",
+      "isUnionTerritory": false,
+      "count": 19,
+      "multiStateCount": 1,
+      "categories": {
+        "agricultural": 3,
+        "food-stuff": 1,
+        "handicraft": 15
+      },
+      "minFilingYear": 2003,
+      "maxFilingYear": 2022
+    },
+    {
+      "name": "Tripura",
+      "slug": "tripura",
+      "isUnionTerritory": false,
+      "count": 4,
+      "multiStateCount": 0,
+      "categories": {
+        "agricultural": 1,
+        "food-stuff": 1,
+        "handicraft": 2
+      },
+      "minFilingYear": 2013,
+      "maxFilingYear": 2023
+    },
+    {
+      "name": "Uttar Pradesh",
+      "slug": "uttar-pradesh",
+      "isUnionTerritory": false,
+      "count": 81,
+      "multiStateCount": 3,
+      "categories": {
+        "agricultural": 14,
+        "food-stuff": 6,
+        "handicraft": 56,
+        "manufactured": 4,
+        "natural": 1
+      },
+      "minFilingYear": 2006,
+      "maxFilingYear": 2024
+    },
+    {
+      "name": "Uttarakhand",
+      "slug": "uttarakhand",
+      "isUnionTerritory": false,
+      "count": 29,
+      "multiStateCount": 1,
+      "categories": {
+        "agricultural": 17,
+        "food-stuff": 2,
+        "handicraft": 9,
+        "manufactured": 1
+      },
+      "minFilingYear": 2008,
+      "maxFilingYear": 2024
+    },
+    {
+      "name": "West Bengal",
+      "slug": "west-bengal",
+      "isUnionTerritory": false,
+      "count": 36,
+      "multiStateCount": 1,
+      "categories": {
+        "agricultural": 11,
+        "food-stuff": 9,
+        "handicraft": 16
+      },
+      "minFilingYear": 2003,
+      "maxFilingYear": 2023
+    }
+  ],
+  "countingRule": "An entry counts once for every state it is associated with; multi-state entries therefore appear in the count of each associated state."
+}

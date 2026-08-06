@@ -1,0 +1,4 @@
+{
+  "$comment": "Documented manual corrections applied by scripts/normalize_data.py on top of the raw extraction. The raw extracted CSV is never modified. Each entry must include every field below; corrections are matched by serial number (slNo) + field. 'extractedValue' must equal the current raw value exactly or the pipeline fails, which guards against corrections silently drifting out of date.",
+  "corrections": []
+}
