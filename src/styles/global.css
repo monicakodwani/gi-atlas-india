@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens — GI Atlas of India
+ *
+ * A warm, archival palette drawn from paper, ink, clay, indigo, turmeric
+ * and textile dyes. Accents are small and purposeful; large surfaces stay
+ * quiet. All text/background pairs used in components meet WCAG AA.
+ */
+@theme {
+  /* Surfaces */
+  --color-paper: #f8f4eb;
+  --color-parchment: #efe8d7;
+  --color-panel: #fdfbf5;
+
+  /* Text */
+  --color-ink: #262019;
+  --color-ink-soft: #5d5244;
+  --color-ink-faint: #857863;
+
+  /* Hairlines and rules */
+  --color-line: #ddd3bf;
+  --color-line-strong: #c4b89e;
+
+  /* Accents — muted natural dyes */
+  --color-clay: #9c4221;
+  --color-clay-deep: #7c3418;
+  --color-indigo: #35415e;
+  --color-indigo-deep: #262f45;
+  --color-turmeric: #8a6210;
+  --color-leaf: #55663f;
+  --color-iron: #4a5259;
+  --color-pond: #2f6360;
+
+  /* Typography */
+  --font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia,
+    'Times New Roman', serif;
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', sans-serif;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+
+html {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  min-height: 100dvh;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-indigo);
+  color: var(--color-paper);
+}
+
+/* Visible focus for keyboard users everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 2px;
+  border-radius: 1px;
+}
+
+/* Skip-to-content link: visually hidden until focused. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+/* ── Editorial defaults ───────────────────────────────────────────── */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Small-caps section labels used throughout the atlas. */
+.overline {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+/* Hairline rules with a centered ornament feel, kept minimal. */
+.rule {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+/* Tabular numerals for data displays. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}

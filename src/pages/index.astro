@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE_SUBTITLE, SNAPSHOT_LABEL } from '../config';
+---
+
+<Base title="" description={SITE_SUBTITLE}>
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <h1 class="text-4xl">GI Atlas of India</h1>
+    <p class="mt-4 max-w-2xl text-ink-soft">{SITE_SUBTITLE}</p>
+    <p class="tnum mt-2 text-sm text-ink-soft">
+      Registry data current through {SNAPSHOT_LABEL}
+    </p>
+    <p class="mt-8 text-sm text-ink-faint">
+      Foundation build — catalog pages arrive in the next phase.
+    </p>
+  </div>
+</Base>
