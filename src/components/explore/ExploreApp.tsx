@@ -172,16 +172,20 @@ export default function ExploreApp({
         ? fuse.search(filters.q.trim()).map((r) => r.item)
         : [...docs];
 
-    if (filters.state) list = list.filter((d) => d.states.includes(filters.state));
-    if (filters.category) list = list.filter((d) => d.category === filters.category);
+    if (filters.state)
+      list = list.filter((d) => d.states.includes(filters.state));
+    if (filters.category)
+      list = list.filter((d) => d.category === filters.category);
     if (filters.scope === 'multi') list = list.filter((d) => d.multi);
     if (filters.scope === 'single') list = list.filter((d) => !d.multi);
     if (filters.logo) list = list.filter((d) => d.logo);
     if (filters.profile) list = list.filter((d) => d.profile);
     const from = Number.parseInt(filters.from, 10);
     const to = Number.parseInt(filters.to, 10);
-    if (!Number.isNaN(from)) list = list.filter((d) => d.years.some((y) => y >= from));
-    if (!Number.isNaN(to)) list = list.filter((d) => d.years.some((y) => y <= to));
+    if (!Number.isNaN(from))
+      list = list.filter((d) => d.years.some((y) => y >= from));
+    if (!Number.isNaN(to))
+      list = list.filter((d) => d.years.some((y) => y <= to));
 
     if (!filters.q.trim() || filters.sort !== 'name') {
       list.sort((a, b) => {
@@ -460,7 +464,9 @@ export default function ExploreApp({
                       <span className="inline-flex items-center gap-1.5">
                         <span
                           className="inline-block h-2 w-2 rounded-full"
-                          style={{ backgroundColor: CATEGORY_COLORS[d.category] }}
+                          style={{
+                            backgroundColor: CATEGORY_COLORS[d.category],
+                          }}
                           aria-hidden="true"
                         />
                         {d.categoryLabel}
@@ -492,15 +498,30 @@ export default function ExploreApp({
               ))}
             </ul>
           ) : (
-            <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Results table (scrolls horizontally)">
+            <div
+              className="mt-4 overflow-x-auto"
+              tabIndex={0}
+              role="region"
+              aria-label="Results table (scrolls horizontally)"
+            >
               <table className="w-full min-w-[640px] border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-line-strong text-left">
-                    <th scope="col" className="py-2 pr-4 font-semibold">Name</th>
-                    <th scope="col" className="py-2 pr-4 font-semibold">State(s)</th>
-                    <th scope="col" className="py-2 pr-4 font-semibold">Category</th>
-                    <th scope="col" className="py-2 pr-4 font-semibold">Filed</th>
-                    <th scope="col" className="py-2 font-semibold">App. No.</th>
+                    <th scope="col" className="py-2 pr-4 font-semibold">
+                      Name
+                    </th>
+                    <th scope="col" className="py-2 pr-4 font-semibold">
+                      State(s)
+                    </th>
+                    <th scope="col" className="py-2 pr-4 font-semibold">
+                      Category
+                    </th>
+                    <th scope="col" className="py-2 pr-4 font-semibold">
+                      Filed
+                    </th>
+                    <th scope="col" className="py-2 font-semibold">
+                      App. No.
+                    </th>
                   </tr>
                 </thead>
                 <tbody>

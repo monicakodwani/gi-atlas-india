@@ -22,7 +22,8 @@
     "data:normalize": "python3 scripts/normalize_data.py",
     "data:validate": "python3 scripts/validate_data.py",
     "data:stats": "python3 scripts/generate_stats.py",
-    "data:all": "npm run data:extract && npm run data:normalize && npm run data:validate && npm run data:stats"
+    "data:all": "npm run data:extract && npm run data:normalize && npm run data:stats && npm run data:validate",
+    "check:dist": "node scripts/check_dist.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^6.0.2",

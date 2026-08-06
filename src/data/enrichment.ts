@@ -68,15 +68,17 @@ export function hasPublishableContent(slug: string): boolean {
   if (!p || p.editorialStatus === 'not-started') return false;
   return Boolean(
     p.shortSummary ||
-      p.region ||
-      p.material ||
-      p.technique ||
-      p.culturalContext ||
-      p.productionNotes,
+    p.region ||
+    p.material ||
+    p.technique ||
+    p.culturalContext ||
+    p.productionNotes,
   );
 }
 
-export function displayableImages(profile: EnrichmentProfile): EnrichmentImage[] {
+export function displayableImages(
+  profile: EnrichmentProfile,
+): EnrichmentImage[] {
   return profile.images.filter(
     (img) =>
       img.verified &&

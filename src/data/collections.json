@@ -132,10 +132,7 @@
       "selectionNote": "Computed from registry metadata: all entries whose normalized category is Agricultural or Food Stuff.",
       "selection": {
         "type": "categories",
-        "categories": [
-          "agricultural",
-          "food-stuff"
-        ]
+        "categories": ["agricultural", "food-stuff"]
       }
     },
     {

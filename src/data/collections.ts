@@ -43,6 +43,4 @@ export const allCollections = defs.map((def) => ({
   members: resolveMembers(def),
 }));
 
-export const collectionBySlug = new Map(
-  allCollections.map((c) => [c.slug, c]),
-);
+export const collectionBySlug = new Map(allCollections.map((c) => [c.slug, c]));

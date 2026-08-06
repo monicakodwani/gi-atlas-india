@@ -1,0 +1,44 @@
+name: Report a data error
+description: A value on the site does not match the official GI Registry source.
+title: 'Data correction: '
+labels: [data-error]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks — corrections are checked against the source PDF and logged
+        publicly in `data/corrections/manual-corrections.json`.
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      description: GI name and/or the page URL on the atlas.
+      placeholder: 'Chanderi Sarees — /gi/chanderi-sarees/'
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: Field
+      placeholder: 'Date of filing'
+    validations:
+      required: true
+  - type: input
+    id: shown
+    attributes:
+      label: Value shown on the site
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Correct value
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Where the correct value can be verified (official document + page number, URL).
+    validations:
+      required: true

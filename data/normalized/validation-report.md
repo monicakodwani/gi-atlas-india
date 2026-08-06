@@ -5,14 +5,13 @@ Dataset: 684 records · snapshot 2025-12-31
 
 ## Result: PASS
 
-- Checks passed: 713
+- Checks passed: 722
 - Critical failures: 0
-- Warnings: 2
+- Warnings: 1
 
 ## Warnings (non-blocking)
 
 - ⚠ 2 record(s) have unparseable filing dates (kept raw, flagged for review — see data-quality-report.json)
-- ⚠ src/data/collections.json not present yet
 
 ## Passed checks
 
@@ -729,3 +728,12 @@ Dataset: 684 records · snapshot 2025-12-31
 - ✓ stats.json totalItems matches dataset
 - ✓ State counts in stats.json are reproducible
 - ✓ Category counts in stats.json are reproducible
+- ✓ Collection 'textile-traditions': all 113 member slugs resolve (missing: none)
+- ✓ Collection 'food-and-agricultural-products': known selection type
+- ✓ Collection 'instruments-and-sound': all 5 member slugs resolve (missing: none)
+- ✓ Collection 'painting-print-and-paper': all 31 member slugs resolve (missing: none)
+- ✓ Collection 'metal-wood-and-stone': all 60 member slugs resolve (missing: none)
+- ✓ Collection 'shared-across-states': known selection type
+- ✓ Collection 'made-in-madhya-pradesh': known selection type
+- ✓ Enrichment chanderi-sarees.json: giSlug resolves to a real record
+- ✓ Enrichment darjeeling-tea-word-logo.json: giSlug resolves to a real record

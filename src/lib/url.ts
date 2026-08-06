@@ -7,6 +7,20 @@
  * goes through these helpers.
  */
 
+/** Join a deploy base with an internal path. Pure — unit-tested directly. */
+export function joinBase(base: string, path: string): string {
+  const cleanBase = base.replace(/\/+$/, '');
+  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  return `${cleanBase}${cleanPath}`;
+}
+
+/** Ensure a trailing slash on page URLs (site builds with trailingSlash: 'always');
+ *  paths with a file extension are left untouched. */
+export function ensureTrailingSlash(url: string): string {
+  if (url.endsWith('/') || /\.[a-z0-9]+$/i.test(url)) return url;
+  return `${url}/`;
+}
+
 /** Base path without a trailing slash, e.g. "/gi-atlas-india". */
 export function basePath(): string {
   return import.meta.env.BASE_URL.replace(/\/+$/, '');
@@ -17,17 +31,13 @@ export function basePath(): string {
  * `withBase('/data/gi-items.json')` → `/gi-atlas-india/data/gi-items.json`
  */
 export function withBase(path: string): string {
-  const p = path.startsWith('/') ? path : `/${path}`;
-  return `${basePath()}${p}`;
+  return joinBase(import.meta.env.BASE_URL, path);
 }
 
 /**
- * Internal page link with the base prefix and a guaranteed trailing slash
- * (the site is built with `trailingSlash: 'always'`).
+ * Internal page link with the base prefix and a guaranteed trailing slash.
  * `pageUrl('/states/kerala')` → `/gi-atlas-india/states/kerala/`
  */
 export function pageUrl(path: string): string {
-  let p = withBase(path);
-  if (!p.endsWith('/') && !/\.[a-z0-9]+$/i.test(p)) p += '/';
-  return p;
+  return ensureTrailingSlash(withBase(path));
 }

@@ -48,8 +48,8 @@ const newest = [...allItems]
         </p>
         <h1 class="mt-3 text-4xl sm:text-5xl">GI Atlas of India</h1>
         <p class="mt-4 text-lg leading-relaxed text-ink-soft">
-          {SITE_SUBTITLE} — every entry in the official registered
-          applications list, browsable by state, category, and year.
+          {SITE_SUBTITLE} — every entry in the official registered applications list,
+          browsable by state, category, and year.
         </p>
         <form
           action={pageUrl('/explore')}
@@ -85,7 +85,9 @@ const newest = [...allItems]
             class="text-clay underline underline-offset-4">Browse the map</a
           >
         </p>
-        <p class="tnum mt-6 inline-block border border-line bg-parchment/60 px-2 py-1 text-xs text-ink-soft">
+        <p
+          class="tnum mt-6 inline-block border border-line bg-parchment/60 px-2 py-1 text-xs text-ink-soft"
+        >
           Registry data current through {SNAPSHOT_LABEL}
         </p>
       </div>
@@ -94,7 +96,9 @@ const newest = [...allItems]
     <!-- ── Atlas overview ── -->
     <section aria-labelledby="overview" class="border-b border-line py-10">
       <h2 id="overview" class="sr-only">Atlas overview</h2>
-      <dl class="grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3 lg:grid-cols-6">
+      <dl
+        class="grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3 lg:grid-cols-6"
+      >
         <div class="bg-panel p-4">
           <dt class="text-xs text-ink-faint">Registry entries</dt>
           <dd class="tnum mt-1 font-serif text-3xl">{allItems.length}</dd>
@@ -132,7 +136,9 @@ const newest = [...allItems]
     <section aria-labelledby="by-category" class="border-b border-line py-10">
       <p class="overline">Browse</p>
       <h2 id="by-category" class="mt-1 text-2xl">By category</h2>
-      <ul class="mt-4 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-3 lg:grid-cols-5">
+      <ul
+        class="mt-4 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-3 lg:grid-cols-5"
+      >
         {
           categoryRows.map((c) => (
             <li>
@@ -169,7 +175,9 @@ const newest = [...allItems]
           >
         </p>
       </div>
-      <ul class="mt-4 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 lg:grid-cols-4">
+      <ul
+        class="mt-4 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 lg:grid-cols-4"
+      >
         {
           topStates.map(([state, count]) => (
             <li>
@@ -224,8 +232,8 @@ const newest = [...allItems]
       <p class="overline">From the registry</p>
       <h2 id="recent" class="mt-1 text-2xl">Most recently filed</h2>
       <p class="mt-2 max-w-2xl text-sm text-ink-soft">
-        Ordered by date of filing — the date an application was submitted,
-        which is not the date registration was granted.
+        Ordered by date of filing — the date an application was submitted, which
+        is not the date registration was granted.
       </p>
       <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
@@ -242,10 +250,10 @@ const newest = [...allItems]
       <h2 id="about-atlas" class="mt-1 text-2xl">An independent atlas</h2>
       <p class="mt-3 max-w-3xl leading-relaxed text-ink-soft">
         GI Atlas of India is an independent educational project presenting the
-        contents of the official list <em>{SOURCE_TITLE}</em> published by the
-        Geographical Indications Registry (IP India). It is not affiliated
-        with or endorsed by the Government of India, and official records
-        should be consulted for legal, regulatory, or commercial use.
+        contents of the official list <em>{SOURCE_TITLE}</em> published by the Geographical
+        Indications Registry (IP India). It is not affiliated with or endorsed by
+        the Government of India, and official records should be consulted for legal,
+        regulatory, or commercial use.
       </p>
       <p class="mt-3 text-sm">
         <a

@@ -1,0 +1,26 @@
+name: Suggest an editorial source
+description: Point to a citable source for a GI's editorial profile.
+title: 'Editorial source: '
+labels: [editorial]
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      placeholder: 'Kota Doria — /gi/kota-doria/'
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Title, author/publisher, year, and where to find it (URL, ISBN, DOI…).
+    validations:
+      required: true
+  - type: textarea
+    id: claims
+    attributes:
+      label: What it supports
+      description: Which facts this source documents (technique, material, region, history…).
+    validations:
+      required: true

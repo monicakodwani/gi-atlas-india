@@ -13,9 +13,7 @@
       "serialNumber": "99",
       "name": "Sikki Grass Products of Bihar",
       "sourcePage": 2,
-      "notes": [
-        "slug-collision-with-serial:97"
-      ]
+      "notes": ["slug-collision-with-serial:97"]
     },
     {
       "id": "gi-0537",
@@ -23,9 +21,7 @@
       "serialNumber": "100",
       "name": "Applique (Khatwa) Work of Bihar",
       "sourcePage": 2,
-      "notes": [
-        "slug-collision-with-serial:95"
-      ]
+      "notes": ["slug-collision-with-serial:95"]
     },
     {
       "id": "gi-0538",
@@ -33,9 +29,7 @@
       "serialNumber": "101",
       "name": "Sujini Embroidery Work of Bihar",
       "sourcePage": 2,
-      "notes": [
-        "slug-collision-with-serial:96"
-      ]
+      "notes": ["slug-collision-with-serial:96"]
     },
     {
       "id": "gi-1388",
@@ -43,9 +37,7 @@
       "serialNumber": "153",
       "name": "Surat Cut Diamond",
       "sourcePage": 3,
-      "notes": [
-        "unparseable-filing-date:03.012.2024"
-      ]
+      "notes": ["unparseable-filing-date:03.012.2024"]
     },
     {
       "id": "gi-1188",
@@ -53,9 +45,7 @@
       "serialNumber": "637",
       "name": "Uttarakhand Bedu (Fruit)",
       "sourcePage": 11,
-      "notes": [
-        "unparseable-filing-date:27.02.2027"
-      ]
+      "notes": ["unparseable-filing-date:27.02.2027"]
     }
   ]
 }

@@ -36,14 +36,15 @@ const stateRows = allStates.map((state) => {
       <p class="overline">Atlas</p>
       <h1 class="mt-2 text-3xl">States and union territories</h1>
       <p class="mt-3 text-ink-soft">
-        {allStates.length} states and union territories are associated with
-        registered Geographical Indications in the source registry, current
-        through {SNAPSHOT_LABEL}.
+        {allStates.length} states and union territories are associated with registered
+        Geographical Indications in the source registry, current through {
+          SNAPSHOT_LABEL
+        }.
       </p>
       <p class="mt-2 text-sm text-ink-faint">
         Counting note: each entry counts once for every state it is associated
-        with, so the {multiCount} multi-state entries appear under each of
-        their states. See <a
+        with, so the {multiCount} multi-state entries appear under each of their states.
+        See <a
           href={pageUrl('/methodology')}
           class="underline underline-offset-4">methodology</a
         >. Prefer a map? <a
@@ -53,7 +54,9 @@ const stateRows = allStates.map((state) => {
       </p>
     </header>
 
-    <ul class="mt-8 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+    <ul
+      class="mt-8 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3"
+    >
       {
         stateRows.map((s) => (
           <li>

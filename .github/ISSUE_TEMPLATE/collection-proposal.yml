@@ -1,0 +1,25 @@
+name: Propose a curated collection
+description: Suggest a new thematic collection of entries.
+title: 'Collection proposal: '
+labels: [collections]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Proposed title
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Selection criteria
+      description: How membership is decided — registry metadata rules and/or an explicit entry list. Criteria must rest on registry data or citable facts, not vibes.
+    validations:
+      required: true
+  - type: textarea
+    id: members
+    attributes:
+      label: Candidate entries
+      description: A starting list of entry names or slugs.
+    validations:
+      required: true

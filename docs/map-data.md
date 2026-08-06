@@ -49,8 +49,8 @@ dropped.
    Daman and Diu".
 3. **Illustrative only.** Boundaries are simplified and are not
    authoritative representations of India's borders; they do not depict the
-   legally defined production area of any GI. The map shows *state
-   associations from the registry*, nothing more precise.
+   legally defined production area of any GI. The map shows _state
+   associations from the registry_, nothing more precise.
 4. Chandigarh and Lakshadweep have no associated registry entries and render
    with the zero-count style.
 

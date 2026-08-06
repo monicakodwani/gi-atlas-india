@@ -53,12 +53,14 @@ const years = filingYearRange(items);
       <p class="overline">State atlas</p>
       <h1 class="mt-2 text-3xl sm:text-4xl">{stateName}</h1>
       <p class="mt-3 text-ink-soft">
-        This page lists Geographical Indications associated with {stateName} in
-        the source registry dataset, current through {SNAPSHOT_LABEL}.
+        This page lists Geographical Indications associated with {stateName} in the
+        source registry dataset, current through {SNAPSHOT_LABEL}.
       </p>
     </header>
 
-    <dl class="mt-8 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-4">
+    <dl
+      class="mt-8 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-4"
+    >
       <div class="bg-panel p-4">
         <dt class="text-xs text-ink-faint">Associated entries</dt>
         <dd class="tnum mt-1 font-serif text-2xl">{items.length}</dd>
@@ -69,7 +71,9 @@ const years = filingYearRange(items);
       </div>
       <div class="bg-panel p-4">
         <dt class="text-xs text-ink-faint">Categories</dt>
-        <dd class="tnum mt-1 font-serif text-2xl">{categoryBreakdown.length}</dd>
+        <dd class="tnum mt-1 font-serif text-2xl">
+          {categoryBreakdown.length}
+        </dd>
       </div>
       <div class="bg-panel p-4">
         <dt class="text-xs text-ink-faint">Filing years</dt>
@@ -99,7 +103,9 @@ const years = filingYearRange(items);
     </section>
 
     <section aria-labelledby="entries" class="mt-10">
-      <div class="flex flex-wrap items-baseline justify-between gap-2 border-t border-line-strong pt-4">
+      <div
+        class="flex flex-wrap items-baseline justify-between gap-2 border-t border-line-strong pt-4"
+      >
         <h2 id="entries" class="text-2xl">All entries</h2>
         <a
           href={`${pageUrl('/explore')}?state=${encodeURIComponent(stateName)}`}
@@ -126,8 +132,8 @@ const years = filingYearRange(items);
             </h2>
             <p class="mt-2 max-w-2xl text-sm text-ink-soft">
               These entries are registered with a geographical scope covering
-              {stateName} together with other states or union territories.
-              They are counted once for every associated state.
+              {stateName} together with other states or union territories. They
+              are counted once for every associated state.
             </p>
           </div>
           <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

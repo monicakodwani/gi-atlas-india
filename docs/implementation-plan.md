@@ -6,14 +6,14 @@ Applications Registered as on December 31, 2025"**.
 
 ## Source located
 
-- Official page: IP India → Geographical Indications → *Part A – Register –
-  List of registered GI of India*
+- Official page: IP India → Geographical Indications → _Part A – Register –
+  List of registered GI of India_
   (https://ipindia.gov.in/geographical-indications-track-application-list-of-registered-geographical-indications-and-authorised-users-part-a-register-list-of-registered-gi-of-india)
 - PDF (12 pages, 684 rows): linked from that page under the label
   "State wise Registered GI of India"; internal title is
-  *Details of GI Applications Registered as on December 31, 2025*.
+  _Details of GI Applications Registered as on December 31, 2025_.
 - Columns: `Sl.No. | App.No. | Geographical Indications | Status | Date of
-  Filing | Goods | State`, grouped alphabetically by state, with multi-state
+Filing | Goods | State`, grouped alphabetically by state, with multi-state
   entries listed under `India (State A, State B, …)`.
 
 ## Stack

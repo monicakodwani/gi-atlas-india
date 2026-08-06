@@ -17,7 +17,9 @@ interface Props {
 }
 
 const { title, description, jsonLd } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE_TITLE}` : `${SITE_TITLE} — ${SITE_SUBTITLE}`;
+const fullTitle = title
+  ? `${title} · ${SITE_TITLE}`
+  : `${SITE_TITLE} — ${SITE_SUBTITLE}`;
 const canonical = Astro.site
   ? new URL(Astro.url.pathname, Astro.site).href
   : Astro.url.pathname;
@@ -50,7 +52,6 @@ const canonical = Astro.site
           type="application/ld+json"
           set:html={JSON.stringify(jsonLd)}
         />
-
       )
     }
   </head>

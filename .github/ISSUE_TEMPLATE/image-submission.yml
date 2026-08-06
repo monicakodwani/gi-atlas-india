@@ -1,0 +1,43 @@
+name: Submit or suggest an image
+description: Propose a properly licensed photograph for an entry.
+title: 'Image: '
+labels: [images]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Images are displayed only with complete, verified attribution.
+        AI-generated images are not accepted as documentary depictions of
+        real crafts or products.
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+    validations:
+      required: true
+  - type: input
+    id: source-url
+    attributes:
+      label: Image source URL
+    validations:
+      required: true
+  - type: input
+    id: creator
+    attributes:
+      label: Creator / photographer
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License (with URL)
+      placeholder: 'CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/'
+    validations:
+      required: true
+  - type: textarea
+    id: depicts
+    attributes:
+      label: What it depicts
+      description: Used to write honest alt text.
+    validations:
+      required: true

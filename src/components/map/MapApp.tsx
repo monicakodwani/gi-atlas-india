@@ -156,7 +156,8 @@ export default function MapApp({ base, counts, slugs, snapshotLabel }: Props) {
             let links: { name: string; slug: string }[] = [];
 
             if (atlasName === 'Jammu and Kashmir') {
-              count = (counts['Jammu and Kashmir'] ?? 0) + (counts['Ladakh'] ?? 0);
+              count =
+                (counts['Jammu and Kashmir'] ?? 0) + (counts['Ladakh'] ?? 0);
               label = 'Jammu & Kashmir with Ladakh (combined)';
               links = [
                 { name: 'Jammu and Kashmir', slug: slugs['Jammu and Kashmir'] },
@@ -221,8 +222,8 @@ export default function MapApp({ base, counts, slugs, snapshotLabel }: Props) {
     <div>
       {status === 'error' && (
         <p className="border border-line bg-panel p-4 text-sm">
-          The boundary file could not be loaded. The table below lists the
-          same information.
+          The boundary file could not be loaded. The table below lists the same
+          information.
         </p>
       )}
       <div

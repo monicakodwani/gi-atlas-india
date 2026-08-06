@@ -1,0 +1,22 @@
+name: Bug report
+description: Something on the site is broken (layout, search, links, map…).
+title: 'Bug: '
+labels: [bug]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser / device
+      placeholder: 'Firefox 142, Android 16'

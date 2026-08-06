@@ -55,8 +55,18 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'GI Atlas of India', item: new URL(pageUrl('/'), Astro.site).href },
-    { '@type': 'ListItem', position: 2, name: 'Explore', item: new URL(pageUrl('/explore'), Astro.site).href },
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'GI Atlas of India',
+      item: new URL(pageUrl('/'), Astro.site).href,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Explore',
+      item: new URL(pageUrl('/explore'), Astro.site).href,
+    },
     { '@type': 'ListItem', position: 3, name: item.name },
   ],
 };
@@ -356,8 +366,8 @@ const jsonLd = {
           <h2 class="overline">Source</h2>
           <p class="mt-2 leading-relaxed">
             This entry appears in the registered GI applications list current
-            through {SNAPSHOT_LABEL}, published by the Geographical
-            Indications Registry (IP India).
+            through {SNAPSHOT_LABEL}, published by the Geographical Indications
+            Registry (IP India).
           </p>
           <dl class="tnum mt-3 space-y-1 text-xs text-ink-soft">
             <div>
@@ -390,9 +400,9 @@ const jsonLd = {
         <div class="border border-line p-5 text-sm">
           <h2 class="overline">Cite this entry</h2>
           <p class="mt-2 text-xs leading-relaxed text-ink-soft">
-            “{item.name}.” In <em>{SOURCE_TITLE}</em>, Geographical
-            Indications Registry, IP India, p.&nbsp;{item.source.page}.
-            Presented by GI Atlas of India.
+            “{item.name}.” In <em>{SOURCE_TITLE}</em>, Geographical Indications
+            Registry, IP India, p.&nbsp;{item.source.page}. Presented by GI
+            Atlas of India.
           </p>
         </div>
 
