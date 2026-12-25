@@ -96,7 +96,9 @@ Short version (full guide: [docs/deployment.md](docs/deployment.md)):
 4. The **Deploy to GitHub Pages** workflow runs on every push to `main`
    (or manually via Actions → Run workflow). It validates the dataset,
    builds, and deploys.
-5. The site appears at `https://monicakodwani.github.io/gi-atlas-india/`.
+5. The workflow replaces the built pages with notes that lead to atpause.org.
+   To publish the site itself from a fork, remove that step from
+   `.github/workflows/deploy.yml`.
 
 A custom domain can be added later without code changes beyond a base-path
 switch — see the deployment guide.
@@ -126,10 +128,12 @@ switch — see the deployment guide.
 └── tests/              vitest (TS) + unittest (Python)
 ```
 
-## The copy on PAUSE
+## Where it is shown
 
-https://atpause.org/atlases/gi-india/ shows this atlas with a look and stories
-of its own. This site does not use either folder.
+The atlas is at https://atpause.org/atlases/gi-india/, with a look and stories of
+its own. Building this project alone gives the plain version, without them. The
+old address, monicakodwani.com/gi-atlas-india/, only sends people to PAUSE
+(`scripts/leave_forwarding.mjs`).
 
 - `look/look.mjs` changes the built pages. `things.mjs` holds the pictures
   drawn in tied dots and decides which one an entry gets, `inside.mjs` puts

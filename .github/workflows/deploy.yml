@@ -44,6 +44,10 @@ jobs:
       - name: Build site
         run: npm run build
 
+      # The atlas is shown at atpause.org. The old address only sends people there.
+      - name: Replace the pages with forwarding notes
+        run: node scripts/leave_forwarding.mjs
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
