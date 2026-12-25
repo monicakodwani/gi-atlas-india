@@ -1,0 +1,173 @@
+/* GI Atlas of India: tied and dyed. Madder red, with undyed, yellow, green, blue and lilac dots. */
+@font-face{font-family:"Rozha One";src:url(rozha-one-latin-400-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Mukta;src:url(mukta-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mukta;src:url(mukta-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Mukta;src:url(mukta-latin-700-normal.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{
+  --font-sans:Mukta,"Noto Sans",system-ui,sans-serif;--font-serif:"Rozha One",Georgia,serif;
+  --red:#a5132a;--deep:#7c0b1d;--undyed:#fff;
+  /* the five kinds; the atlas names them after its old inks */
+  --color-clay:#fff;--color-leaf:#ffc940;--color-turmeric:#7fdca6;--color-iron:#8fd0ff;--color-pond:#dcaaff;
+  --color-paper:#fdece9;--color-parchment:#f9d9d5;--color-panel:#fff;--color-ink:#2b0810;--color-ink-soft:#5f2731;--color-ink-faint:#7b4650;
+  --color-line:#efbfbd;--color-line-strong:#d48b90;--color-indigo:var(--red);--color-indigo-deep:var(--deep);
+}
+.k-handicraft{fill:var(--color-clay)}.k-agricultural{fill:var(--color-leaf)}.k-food-stuff{fill:var(--color-turmeric)}.k-manufactured{fill:var(--color-iron)}.k-natural{fill:var(--color-pond)}
+body{font-size:1.0625rem}
+h1,h2,h3,h4{font-weight:400;letter-spacing:0}
+h1 ,h2{color:var(--red)}
+.font-serif{font-weight:400}
+:focus-visible{outline-color:var(--color-ink)}
+.text-clay{color:var(--red)}
+.hover\:text-clay:hover{color:var(--red)}
+.text-turmeric{color:#7a4b00}.border-turmeric,.border-turmeric\/60{border-color:#d48b90}
+.overline{font-size:1rem;letter-spacing:0;text-transform:none;text-decoration:none;color:var(--color-ink-soft);font-weight:700}
+.text-xs{font-size:.86rem}.text-sm{font-size:.96rem}
+/* a kind is always a dot on a scrap of the cloth */
+.h-2.w-2.rounded-full{width:.5rem;height:.5rem;margin:0 .36rem 0 .3rem;box-shadow:0 0 0 .3rem var(--red);border-radius:50%}
+
+/* the selvedge along the top of every page */
+body>header{background:var(--red)!important;border:0!important;color:#fff;padding-bottom:16px;
+  background-image:radial-gradient(circle at 50% 50%,var(--red) 0 .9px,#fff 1.2px 3.1px,transparent 3.6px)!important;background-size:12px 12px!important;background-repeat:repeat-x!important;background-position:0 calc(100% - 3px)!important}
+body>header a,body>header button{color:#fff!important}
+body>header a[aria-current],body>header nav a.font-semibold{color:#ffc940!important}
+body>header a.font-serif{font-size:1.35rem}
+body>header a.font-serif span{color:inherit}
+body>header input{background:#fff;border-color:#fff}
+
+/* front page */
+.cloth{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(300px,25rem) minmax(0,1fr);gap:24px 56px;padding:34px max(24px,calc((100vw - 1240px)/2)) 40px;align-items:start}
+.cloth h1{color:#fff;font-size:clamp(3rem,5.4vw,4.7rem);line-height:.98;margin:0 0 20px}
+.cloth .words>p{max-width:27rem}
+.cloth a{color:inherit}
+.cloth form{display:flex;margin:22px 0 26px}
+.cloth input{flex:1;min-width:0;background:#fff;color:var(--color-ink);padding:9px 12px}
+.cloth button{background:#ffc940;color:var(--color-ink);font-weight:700;padding:9px 18px;cursor:pointer}
+.cloth button:hover{background:#fff}
+.cloth :focus-visible{outline-color:#fff}
+.key{margin:0 0 22px;padding:0;list-style:none}
+.key a{display:flex;align-items:center;gap:12px;padding:3px 0;font-size:1.2rem;text-decoration:none}
+.key a:hover span{text-decoration:underline;text-underline-offset:4px}
+.key svg{width:23px;height:23px}
+.key b{margin-left:auto;font-weight:500;font-variant-numeric:tabular-nums}
+.key li{border-bottom:1px solid #c85a69}
+.how{font-size:.98rem;margin-top:10px}.how a{text-decoration:underline;text-underline-offset:3px}
+.map{position:relative}
+.now{position:absolute;right:0;top:0;max-width:19rem;text-align:right;font-family:var(--font-serif);font-size:1.5rem;line-height:1.15;pointer-events:none}
+.cloth-map{width:100%;height:auto;max-height:1060px;display:block}
+.cloth-map .line{fill:none;stroke:#f0a9ae;stroke-width:1.9;stroke-linecap:round}
+.cloth-map .st path{fill:transparent}
+.cloth-map .st:hover path{fill:var(--deep)}
+.cloth-map g a:hover path{stroke:#fff;stroke-width:2}
+.cloth-map g path{fill-rule:evenodd}
+.cloth-map g a{pointer-events:bounding-box} /* the hollow middle of a dot belongs to the dot */
+.key path,.rows path{fill-rule:evenodd}
+.cloth-map g{transition:opacity .15s}
+.cloth-map[data-only=handicraft] g:not(.k-handicraft),.cloth-map[data-only=agricultural] g:not(.k-agricultural),.cloth-map[data-only=food-stuff] g:not(.k-food-stuff),.cloth-map[data-only=manufactured] g:not(.k-manufactured),.cloth-map[data-only=natural] g:not(.k-natural){opacity:.12}
+.credit{font-size:.84rem;text-align:right;margin-top:6px}.credit a{text-decoration:underline}
+
+.rows{background:var(--red);border-top:0;color:#fff;padding:10px max(24px,calc((100vw - 1240px)/2)) 46px}
+.rows h2{color:#fff;font-size:2.4rem;margin-bottom:12px}
+.rows ul{margin:0;padding:0;list-style:none}
+.rows a{display:grid;grid-template-columns:15rem minmax(0,1fr) 3rem;gap:16px;align-items:center;color:#fff;text-decoration:none;padding:4px 0}
+.rows a:hover .n{text-decoration:underline;text-underline-offset:4px}
+.rows .n{line-height:1.2}
+.rows svg{max-width:100%;height:auto;display:block}
+.rows b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+
+/* pages inside */
+main h1.text-3xl,main h1{font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.04}
+main h2.text-2xl{font-size:2rem}
+.border-line{border-color:var(--color-line)}
+main article.border,main li>a.border{border-color:transparent;box-shadow:none}
+main article.bg-panel:hover{background:#fff7f5}
+footer{background:var(--deep)!important;color:#fff!important;border:0!important}
+footer *{color:#fff!important}
+.leaflet-container{font-family:var(--font-sans)!important}
+@media (max-width:900px){
+  .cloth{grid-template-columns:minmax(0,1fr);padding-top:22px}
+  .now{position:static;text-align:left;min-height:1.8rem}
+  .map{order:-1;margin:0 -10px}
+  .cloth .words{display:contents}
+  .cloth .words>*{margin-bottom:0}
+  .cloth h1{order:-3;margin:0}.cloth .words>p:first-of-type{order:-2}
+  .key{margin:0}
+  .rows a{grid-template-columns:minmax(0,1fr) 2.5rem;gap:2px 12px;padding:7px 0}
+  .rows .d{grid-row:2;grid-column:1/-1}
+}
+@media (max-width:400px){.cloth h1{font-size:3rem}}
+
+/* a square of cloth with its thing tied into it */
+.c-green{--c:#1c6a3a;--d:#155a30}.c-plum{--c:#5a1c68;--d:#4a1557}.c-indigo{--c:#20307c;--d:#18256a}.c-teal{--c:#0b6470;--d:#085460}.c-magenta{--c:#b3155f;--d:#9a0f50}
+[class*="c-"].b{--c:var(--d)}
+.pic{display:block;width:100%;height:auto;aspect-ratio:1}
+.quilt{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));grid-auto-flow:dense}
+.sq{background:var(--c);color:#fff;content-visibility:auto;contain-intrinsic-size:200px 250px}
+.sq a{display:flex;flex-direction:column;height:100%;padding:14px 16px 16px;color:inherit;text-decoration:none}
+.sq .pic{width:78%;margin:0 auto 8px}
+.sq .nm{font-weight:600;line-height:1.22;font-size:1.02rem;overflow-wrap:break-word}
+.sq .wh{font-size:.9rem;line-height:1.3;margin-top:2px}
+.sq a:hover .nm,.sq a:hover .hd{text-decoration:underline;text-underline-offset:3px}
+.sq a:hover .pic{transform:rotate(-4deg) scale(1.05)}.sq .pic{transition:transform .2s}
+.sq :focus-visible{outline:3px solid #ffc940;outline-offset:-3px}
+.big{grid-column:span 2;grid-row:span 2}
+.big a{padding:18px 22px 22px}
+.big .pic{width:auto;flex:1 1 0;min-height:180px;margin:0 auto 6px;max-width:100%}
+.big .hd{font-family:var(--font-serif);font-size:1.9rem;line-height:1.08;margin-top:4px}
+.big .nm{order:0}
+
+.tales{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.tales .big{grid-column:auto;grid-row:auto}.tales .big .pic{flex:none;width:62%;min-height:0}
+.tales .big a{padding:20px 22px 26px}
+/* the top of a page inside */
+.hero{background:var(--c,var(--red));color:#fff;padding:26px max(24px,calc((100vw - 1104px)/2)) 34px}
+.hero .in{display:grid;grid-template-columns:minmax(220px,440px) minmax(0,1fr);gap:20px 56px;align-items:center}
+.hero a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.hero nav,.hero nav *{color:#fff!important;font-size:.95rem}
+.hero h1{color:#fff;font-size:clamp(2.6rem,6vw,5rem)!important;line-height:1;margin:14px 0 12px;overflow-wrap:break-word}
+.hero h1.long{font-size:clamp(2.1rem,4.2vw,3.5rem)!important}
+.hero .from{font-size:1.35rem}
+.hero .says{font-size:1.25rem;line-height:1.45;max-width:36rem;margin-top:14px}
+.hero .kind{margin-top:16px}.hero .kind .rounded-full{box-shadow:none}
+.wide{padding-top:0}
+.wide .in{grid-template-columns:minmax(0,1fr)}
+.wide .strip{margin:0 calc(-1*max(24px,calc((100vw - 1104px)/2))) 24px}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;overflow:hidden}
+.strip i{background:var(--c);display:block;padding:8%}
+.wide .strip i{padding:14% 18%}
+
+.story{max-width:46rem;margin:44px auto 6px;padding:0 24px;font-size:1.3rem;line-height:1.55}
+.story h2{font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.04;margin-bottom:20px}
+.story p{margin-bottom:.9em}
+.story .src{font-size:1rem}.story .nx{font-size:1rem;margin:0}
+.story a,.more a,.under a,.walls>.how a{text-decoration:underline;text-underline-offset:4px}
+.walls{padding-bottom:36px}
+.grp{margin-top:38px}
+.grp>h2,.record section[aria-labelledby=dist]>h2{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.1;margin:0 0 12px;font-family:var(--font-serif);font-weight:400;color:var(--red)}
+.walls>.grp{padding:0 max(24px,calc((100vw - 1104px)/2))}
+.walls>.how{padding:0 max(24px,calc((100vw - 1104px)/2));margin-top:20px}
+.grp.first{margin-top:0}
+.grp .more{margin-top:10px}
+.under{margin-top:22px;display:grid;gap:8px}
+section[aria-labelledby=dist]{margin-top:56px}
+
+.flags{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:30px 32px}
+.flags a{display:block;text-decoration:none;color:var(--color-ink)}
+.flags .t{display:block;font-family:var(--font-serif);font-size:1.75rem;line-height:1.1;margin-top:9px;color:var(--red)}
+.flags .t b{font:500 1.1rem var(--font-sans);color:var(--color-ink-soft)}
+.flags a:hover .t{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.flags .d{display:block;margin-top:4px;line-height:1.4}
+.flags .strip{grid-auto-columns:14.285%}
+/* the search page's cards, once the pictures are in */
+.has-pic{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px;padding:0 14px 0 0!important}
+.has-pic>.pw{grid-row:1/99;background:var(--c);padding:8px;display:flex;align-items:center}
+.has-pic>:nth-child(2){margin-top:12px!important}.has-pic>:last-child{margin-bottom:12px}
+@media (max-width:760px){
+  .hero{padding:16px 20px 26px}.hero .in{grid-template-columns:minmax(0,1fr);gap:4px}
+  .hero .in>.pic{width:min(72vw,300px);margin:0 auto}
+  .wide{padding-top:0}.wide .strip{margin:0 -20px 18px}.wide .strip i:nth-child(n+5){display:none}
+  .quilt{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 -16px}
+  .walls>.grp{padding:0 16px}.walls>.how{padding:0 20px}
+  .story{padding:0 20px;font-size:1.18rem}
+  .big .hd{font-size:1.6rem}.tales{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.sq .pic{transition:none}}

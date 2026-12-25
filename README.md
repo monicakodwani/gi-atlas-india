@@ -117,12 +117,26 @@ switch — see the deployment guide.
 ├── public/maps/        state boundaries GeoJSON + license/provenance
 ├── scripts/            extract / normalize / validate / stats / sample /
 │                       check_dist
+├── look/               how the atlas is dressed on atpause.org
+├── stories/            the stories shown on atpause.org
 ├── src/
 │   ├── components/     Astro components + React islands (explore, map)
 │   ├── data/           typed loaders, collections
 │   ├── layouts/ lib/ pages/ styles/
 └── tests/              vitest (TS) + unittest (Python)
 ```
+
+## The copy on PAUSE
+
+https://atpause.org/atlases/gi-india/ shows this atlas with a look and stories
+of its own. This site does not use either folder.
+
+- `look/look.mjs` changes the built pages. `things.mjs` holds the pictures
+  drawn in tied dots and decides which one an entry gets, `inside.mjs` puts
+  pictures and stories on the pages, and `files/` has the stylesheet, scripts
+  and fonts.
+- `stories/stories.mjs` holds the stories, by the entry's address. Each names
+  its source. Read the source again before writing any number.
 
 ## Source data policy
 

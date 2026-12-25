@@ -35,4 +35,7 @@ Sources page):
   their metadata; never covered by this MIT license.
 - Map boundaries (public/maps/): DataMeet India community maps,
   CC BY 4.0 — see public/maps/README.md.
+- The PAUSE look and stories (look/, stories/): not covered by this MIT
+  license; no reuse license has been given. Their typefaces are under the
+  SIL Open Font License 1.1, with the license texts in look/files/.
 - Typefaces: SIL Open Font License 1.1 (via Fontsource packages).

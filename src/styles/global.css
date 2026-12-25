@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+/* PAUSE's look and stories are not part of this site. */
+@source not '../../look';
+@source not '../../stories';
+
 /*
  * Design tokens — GI Atlas of India
  *

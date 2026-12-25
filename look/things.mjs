@@ -1,0 +1,168 @@
+// The things in the register, each drawn as a row of tied dots on a square of cloth.
+// A drawing is two paths on a 100 by 100 square: undyed dots, then yellow ones.
+// To add one: draw it here, give it a name, a cloth and the words that find it.
+const ring = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+const box = (x, y, w, h) => `M${x} ${y}h${w}v${h}h${-w}z`;
+const spots = (...p) => p.map(([x, y]) => `M${x} ${y}h.1`).join('');
+
+// key: [one, many, cloth, undyed, yellow]
+export const things = {
+  mango: ['mango', 'mangoes', 'green', 'M58 24C82 24 92 48 80 68C68 90 40 94 22 82C10 74 16 64 26 60C34 54 34 28 58 24Z', 'M58 24C58 16 56 12 52 8M56 14C66 2 82 4 88 12C78 22 66 22 56 14M72 36C78 44 78 52 74 60'],
+  banana: ['banana', 'bananas', 'green', 'M24 20C18 56 40 84 80 82C84 76 82 72 78 70C52 68 38 48 36 20ZM36 24C44 20 52 26 52 34C56 50 68 60 84 62', 'M24 20V10H36V20M44 40C48 52 58 60 70 64'],
+  citrus: ['orange or lemon', 'oranges, lemons and limes', 'plum', ring(50, 54, 34), ring(50, 54, 25) + 'M50 54V34M50 54L67 44M50 54L67 64M50 54V74M50 54L33 64M50 54L33 44'],
+  grape: ['grape', 'grapes', 'plum', ring(30, 40, 9) + ring(50, 40, 9) + ring(70, 40, 9) + ring(40, 58, 9) + ring(60, 58, 9) + ring(50, 76, 9), 'M50 30V10M50 18C62 6 78 10 82 22C70 28 58 26 50 18'],
+  coconut: ['coconut', 'coconuts', 'teal', 'M50 92C46 74 46 60 52 44M58 92C54 74 54 60 56 46M52 44C40 26 22 26 10 40M52 44C36 38 24 48 20 62M54 44C66 24 84 26 92 42M54 44C70 38 80 48 84 62M53 42C50 26 56 14 68 8M53 42C46 28 38 18 26 14', ring(46, 54, 5) + ring(63, 54, 5) + ring(55, 60, 5)],
+  pineapple: ['pineapple', 'pineapples', 'green', 'M50 36C72 36 76 56 72 70C68 86 58 92 50 92C42 92 32 86 28 70C24 56 28 36 50 36ZM34 44L68 78M29 58L58 88M46 38L73 64M66 44L32 78M71 58L42 88M54 38L27 64', 'M50 36C48 24 40 16 30 14M50 36C50 22 50 14 50 6M50 36C52 24 60 16 70 14M42 34C36 28 30 26 24 28M58 34C64 28 70 26 76 28'],
+  berry: ['berry', 'berries', 'magenta', 'M50 90C28 78 18 56 24 40C32 28 44 34 50 36C56 34 68 28 76 40C82 56 72 78 50 90Z', 'M50 36L36 22M50 36L64 22M50 36V14M50 36L26 32M50 36L74 32' + spots([38, 50], [50, 52], [62, 50], [44, 63], [56, 63], [50, 75])],
+  fruit: ['fruit', 'fruits', 'green', ring(50, 58, 30), 'M50 28V14M50 22C60 8 78 10 82 20C72 30 58 30 50 22M50 46a12 12 0 0 1 12 12'],
+  pome: ['pomegranate', 'pomegranates', 'magenta', 'M42 26C16 32 14 62 28 78C40 92 60 92 72 78C86 62 84 32 58 26M42 26L36 10L46 16L50 8L54 16L64 10L58 26Z', ring(42, 52, 4) + ring(56, 50, 4) + ring(48, 64, 4) + ring(62, 64, 4) + ring(52, 77, 4) + ring(36, 66, 4)],
+  litchi: ['litchi', 'litchis', 'magenta', ring(34, 60, 18) + ring(68, 66, 18), 'M34 42C36 28 44 18 56 10M68 48C68 34 62 20 56 10M56 10C68 4 82 8 88 18C76 24 64 20 56 10' + spots([28, 56], [38, 54], [34, 66], [62, 62], [73, 62], [68, 73])],
+  jackfruit: ['jackfruit', 'jackfruit', 'green', 'M54 20C82 24 86 56 76 74C66 92 38 92 26 74C14 54 26 18 54 20Z', 'M54 20V6' + spots([42, 34], [56, 34], [68, 38], [34, 46], [48, 46], [62, 48], [74, 52], [30, 60], [42, 60], [56, 62], [68, 64], [38, 73], [50, 76], [62, 77])],
+  chilli: ['chilli', 'chillies', 'green', 'M34 28C28 56 44 82 82 88C62 74 56 54 56 30C50 22 40 22 34 28Z', 'M34 28C40 20 50 20 56 30M45 22C44 14 48 8 56 8'],
+  brinjal: ['brinjal', 'brinjals', 'plum', 'M46 30C62 34 84 50 82 70C80 90 54 94 40 78C28 64 34 44 32 38', 'M32 38L24 44L28 32L18 30L32 24L34 10M46 30L52 38L56 28L48 22L32 24'],
+  gourd: ['gourd', 'gourds and cucumbers', 'green', 'M22 78C10 66 20 52 38 40C54 30 66 14 80 20C94 28 84 48 66 62C48 76 34 90 22 78Z', 'M80 20L88 10M32 66C46 58 62 44 72 32' + spots([30, 76], [48, 68], [66, 50], [78, 34])],
+  onion: ['onion or garlic', 'onions and garlics', 'magenta', 'M50 26C48 40 20 44 20 64C20 82 36 88 50 88C64 88 80 82 80 64C80 44 52 40 50 26Z', 'M50 26C46 18 40 12 34 8M50 26C52 18 56 12 64 8M50 40C36 52 34 74 48 88M50 40C64 52 66 74 52 88'],
+  root: ['ginger or turmeric root', 'ginger and turmeric', 'plum', 'M14 60C14 46 30 46 38 50C36 36 44 24 54 30C62 36 56 48 56 50C64 42 82 38 86 50C90 62 72 66 64 66C70 74 68 88 56 86C46 84 46 72 42 68C32 74 14 74 14 60Z', 'M26 50V68M46 34L56 38M72 46L76 62M50 74L64 76M44 56L56 62'],
+  tomato: ['tomato', 'tomatoes', 'green', 'M50 36C76 24 90 44 84 64C78 84 62 88 50 88C38 88 22 84 16 64C10 44 24 24 50 36Z', 'M50 36L36 26M50 36L64 26M50 36L46 48M50 36L58 46M50 36V16'],
+  rice: ['rice', 'rices', 'indigo', 'M40 92C40 66 44 44 60 26C68 18 78 18 84 26M52 92C54 80 58 70 66 62M28 92C28 76 24 64 14 56', 'M46 52C52 46 58 46 62 50C56 56 50 56 46 52M44 62C36 58 32 52 32 46C40 48 44 54 44 62M52 40C58 34 66 34 70 38C64 44 56 44 52 40M50 44C42 40 38 32 40 26C48 30 52 36 50 44M64 26C66 18 60 12 54 10C52 18 56 24 64 26M76 22C84 28 84 36 80 42C74 36 72 28 76 22'],
+  grain: ['wheat or millet', 'wheats and millets', 'plum', 'M50 94V40M50 80C38 76 32 68 32 58M50 80C62 76 68 68 68 58', 'M50 40C40 34 38 24 42 18C50 22 54 32 50 40M50 26C46 18 46 12 50 6C54 12 54 18 50 26M50 52C38 50 32 42 34 34C44 36 50 42 50 52M50 52C62 50 68 42 66 34C56 36 50 42 50 52M50 64C38 62 32 54 34 46M50 64C62 62 68 54 66 46'],
+  beans: ['bean or lentil', 'beans and lentils', 'teal', 'M14 34C36 66 60 74 90 66C82 84 56 90 38 78C22 68 12 50 14 34Z', ring(30, 60, 4) + ring(43, 69, 4) + ring(57, 74, 4) + ring(71, 74, 4) + 'M14 34C14 24 20 16 28 12M20 20C32 12 44 18 46 28C36 32 26 30 20 20'],
+  nut: ['nut or seed', 'nuts and seeds', 'plum', 'M28 40C40 16 76 22 78 48C80 74 56 90 42 80C32 72 50 62 44 54C38 48 24 52 28 40Z', 'M40 38C50 28 66 34 66 50C66 62 58 70 50 74M28 40C22 34 22 26 28 20'],
+  leaf: ['leaf', 'leaves', 'teal', 'M50 92C14 74 12 38 26 22C36 14 46 20 50 28C54 20 64 14 74 22C88 38 86 74 50 92Z', 'M50 92V28M50 72C38 68 28 58 24 46M50 72C62 68 72 58 76 46M50 52C42 48 36 42 32 34M50 52C58 48 64 42 68 34'],
+  tea: ['tea', 'teas', 'teal', 'M50 92V46M50 46C36 38 34 20 50 6C66 20 64 38 50 46ZM50 66C32 70 16 58 12 40C32 38 48 48 50 66ZM50 66C68 70 84 58 88 40C68 38 52 48 50 66Z', 'M50 38V18M42 58L24 48M58 58L76 48'],
+  coffee: ['coffee', 'coffees', 'plum', 'M20 60C10 40 24 18 42 20C60 24 64 50 52 66C42 80 26 76 20 60Z', 'M34 22C44 36 26 50 38 74M62 34C80 28 92 44 88 62C84 82 64 90 54 80C52 78 52 76 54 72M74 34C82 48 64 60 70 84'],
+  spice: ['spice', 'spices', 'green', 'M50 92C50 70 44 50 30 34M42 58C30 60 20 54 16 44C28 40 38 46 42 58M48 72C62 72 72 64 74 52C60 50 50 58 48 72', ring(28, 26, 6) + ring(40, 18, 6) + ring(52, 24, 6) + ring(46, 36, 6) + ring(60, 36, 6) + ring(36, 44, 5)],
+  saffron: ['saffron', 'saffron', 'plum', 'M50 66C30 60 24 36 32 18C42 24 48 34 50 44C52 34 58 24 68 18C76 36 70 60 50 66ZM50 44C46 30 46 18 50 8C54 18 54 30 50 44M50 66V94', 'M50 64C46 52 42 44 38 36M50 64V40M50 64C54 52 58 44 62 36'],
+  flower: ['flower', 'flowers', 'magenta', 'M50 40C40 24 42 12 50 8C58 12 60 24 50 40M60 46C74 34 86 38 90 46C86 56 74 56 60 50M56 60C72 66 76 78 70 86C60 86 54 76 52 62M44 60C28 66 24 78 30 86C40 86 46 76 48 62M40 46C26 34 14 38 10 46C14 56 26 56 40 50', ring(50, 51, 7)],
+  honey: ['honey', 'honeys', 'plum', 'M50 34C66 34 70 50 66 66C62 80 54 88 50 92C46 88 38 80 34 66C30 50 34 34 50 34ZM44 34C30 12 8 20 12 34C16 48 32 46 40 40M56 34C70 12 92 20 88 34C84 48 68 46 60 40', 'M34 52H66M33 62H67M38 74H62M46 30C44 20 40 14 36 10M54 30C56 20 60 14 64 10'],
+  oil: ['oil', 'oils', 'teal', 'M50 8C64 34 78 48 78 64C78 82 66 92 50 92C34 92 22 82 22 64C22 48 36 34 50 8Z', 'M36 64C36 74 42 80 50 80M50 30V44'],
+  sweets: ['sweet', 'sweets', 'magenta', ring(36, 38, 13) + ring(64, 38, 13) + ring(50, 20, 12) + 'M12 56H88C86 76 70 86 50 86C30 86 14 76 12 56Z', 'M20 66C30 76 70 76 80 66M36 92H64' + spots([36, 38], [64, 38], [50, 20])],
+  jaggery: ['jaggery', 'jaggeries', 'plum', 'M34 34C18 46 14 64 22 78C30 90 70 90 78 78C86 64 82 46 66 34ZM32 26H68V34H32Z', 'M50 26V8M50 14C38 6 28 10 24 18M50 14C62 6 72 10 76 18M28 58C40 64 60 64 72 58'],
+  snack: ['snack', 'snacks', 'green', 'M50 50C50 44 58 44 58 52C58 62 42 62 40 50C38 36 58 30 68 42C78 58 62 76 46 74C26 72 20 50 28 36C38 18 66 14 80 32C94 54 80 84 52 88', spots([50, 50], [30, 82], [18, 74], [84, 16], [90, 24])],
+  bowl: ['cooked dish', 'cooked dishes', 'plum', 'M12 46H88C88 70 72 84 50 84C28 84 12 70 12 46ZM34 90H66', 'M34 36C28 28 40 24 34 14M50 36C44 28 56 24 50 14M66 36C60 28 72 24 66 14'],
+  ant: ['ant chutney', 'ant chutneys', 'green', ring(50, 22, 9) + ring(50, 41, 7) + 'M50 50C64 52 68 66 64 78C60 90 54 94 50 94C46 94 40 90 36 78C32 66 36 52 50 50Z', 'M44 14L34 4M56 14L66 4M42 38L24 30L14 36M58 38L76 30L86 36M42 44L22 48L12 60M58 44L78 48L88 60M42 50L26 66L22 82M58 50L74 66L78 82'],
+  chicken: ['chicken', 'chickens', 'plum', 'M20 36C24 24 38 24 40 36C42 50 58 52 66 46C72 40 74 28 86 22C90 44 84 74 56 76C32 76 26 58 24 44L14 42ZM46 76V92M58 76V92M40 92H50M54 92H64', 'M26 26C26 18 32 20 32 24C34 16 40 20 38 28M22 48C20 54 26 56 26 50M48 58C56 66 68 62 72 54'],
+  dairy: ['cheese or ghee', 'cheeses and ghee', 'indigo', 'M28 38H72V44C84 54 84 80 70 88H30C16 80 16 54 28 44Z', 'M50 38V10M42 10H58M22 62C36 56 64 72 78 62'],
+  bottle: ['drink', 'drinks', 'indigo', 'M42 8H58V30C70 38 72 46 72 54V92H28V54C28 46 30 38 42 30Z', 'M28 58H72M28 78H72M50 62V74M44 68H56'],
+  scent: ['perfume', 'perfumes', 'magenta', 'M50 40C74 40 84 60 78 76C72 90 28 90 22 76C16 60 26 40 50 40ZM42 40V28H58V40', ring(50, 18, 8) + 'M30 64C42 58 58 70 70 64'],
+  soap: ['soap', 'soaps', 'teal', 'M24 48H76C90 48 90 82 76 82H24C10 82 10 48 24 48Z', ring(30, 28, 8) + ring(52, 20, 10) + ring(72, 32, 6) + 'M30 65H70'],
+  incense: ['incense', 'incense', 'plum', 'M24 84H76V92H24ZM36 84L46 34M50 84V30M64 84L54 34', 'M46 30C38 22 50 18 44 8M54 28C48 22 62 16 56 6'],
+  candle: ['candle', 'candles', 'indigo', 'M36 44H64V88H36ZM26 92H74', 'M50 44V36M50 36C40 28 46 16 50 8C54 16 60 28 50 36M42 44V58M58 44V52'],
+  // cloth
+  saree: ['saree', 'sarees', 'magenta', 'M18 14H82V74H18ZM18 26H82M18 62H82', 'M26 20H74M26 68H74M20 80V90M28 80V90M36 80V90M44 80V90M52 80V90M60 80V90M68 80V90M76 80V90M34 44L40 36L46 44L40 52ZM54 44L60 36L66 44L60 52Z'],
+  silk: ['silk', 'silks', 'plum', 'M50 32V74M50 38C40 14 12 14 12 32C14 52 38 52 50 48C62 52 86 52 88 32C88 14 60 14 50 38M50 50C36 54 24 64 30 78C42 86 48 68 50 60C52 68 58 86 70 78C76 64 64 54 50 50', ring(28, 32, 6) + ring(72, 32, 6) + 'M48 32C46 22 42 16 36 10M52 32C54 22 58 16 64 10M36 68h.1M64 68h.1'],
+  shawl: ['shawl or wrap', 'shawls and wraps', 'indigo', 'M22 18H78V78H22ZM22 18V8M31 18V8M40 18V8M50 18V8M60 18V8M69 18V8M78 18V8M22 78V90M31 78V90M40 78V90M50 78V90M60 78V90M69 78V90M78 78V90', 'M28 36C28 26 40 26 40 34C40 42 32 44 28 36M50 36C50 26 62 26 62 34C62 42 54 44 50 36M22 52H78M30 66H70'],
+  cloth: ['fabric', 'fabrics', 'indigo', 'M16 24C28 16 40 32 52 24C64 16 76 32 86 22V72C74 82 64 66 52 74C40 82 28 66 16 74Z', 'M18 36C28 28 40 44 52 36C64 28 76 44 84 34M18 62C28 54 40 70 52 62C64 54 76 70 84 60M30 50h.1M42 52h.1M54 50h.1M66 50h.1'],
+  tiedye: ['tie-dye', 'tie-dyes', 'magenta', ring(50, 50, 40) + ring(50, 50, 24), ring(50, 50, 32) + ring(50, 50, 14) + ring(50, 50, 5)],
+  rug: ['rug or carpet', 'rugs and carpets', 'plum', 'M16 22H84V78H16ZM10 22V78M90 22V78M26 32H74V68H26Z', 'M50 38L64 50L50 62L36 50ZM50 46L55 50L50 54L45 50Z' + spots([32, 38], [68, 38], [32, 62], [68, 62])],
+  mat: ['mat', 'mats', 'teal', 'M20 14H80V86H20ZM20 26H80M20 38H80M20 50H80M20 62H80M20 74H80', 'M35 14V26M65 14V26M50 26V38M35 38V50M65 38V50M50 50V62M35 62V74M65 62V74M50 74V86'],
+  needle: ['embroidery', 'embroideries', 'magenta', 'M12 88L74 26M74 26C80 14 92 12 88 24C84 32 76 32 74 26M50 50C28 52 16 40 22 26C28 14 42 20 38 30C34 38 26 32 28 28', 'M62 70C56 60 66 54 70 62C78 56 86 64 78 70C86 76 78 86 70 78C66 88 56 82 62 74Z' + spots([70, 70])],
+  print: ['block print', 'block prints', 'indigo', 'M28 46H72V60H28ZM42 46C42 34 40 30 40 22C40 10 60 10 60 22C60 30 58 34 58 46', 'M22 74C28 66 36 72 34 80C28 88 20 82 22 74M44 74C50 66 58 72 56 80C50 88 42 82 44 74M66 74C72 66 80 72 78 80C72 88 64 82 66 74'],
+  lace: ['lace', 'laces', 'plum', 'M10 24H90M10 24C10 44 30 44 30 24C30 44 50 44 50 24C50 44 70 44 70 24C70 44 90 44 90 24M20 40C20 60 40 60 40 40C40 60 60 60 60 40C60 60 80 60 80 40M30 56C30 76 50 76 50 56C50 76 70 76 70 56M40 72C40 90 60 90 60 72', spots([20, 32], [40, 32], [60, 32], [80, 32], [30, 48], [50, 48], [70, 48], [40, 64], [60, 64], [50, 80])],
+  sock: ['knitting', 'knits', 'indigo', 'M36 10H64V48C64 56 82 60 84 72C84 86 66 86 54 80C42 74 36 66 36 52Z', 'M36 20H64M36 28H64M38 36L43 42L49 36L55 42L62 36M66 82C64 74 70 68 78 66'],
+  hat: ['hat', 'hats', 'green', 'M50 16C56 34 76 52 94 62C80 74 66 78 50 78C34 78 20 74 6 62C24 52 44 34 50 16Z', 'M50 16V6M50 28V70M50 28C42 44 34 58 26 68M50 28C58 44 66 58 74 68'],
+  shoe: ['shoe', 'shoes and sandals', 'teal', 'M8 74C8 62 20 56 30 60C48 66 70 62 82 56C94 54 96 74 84 76C58 82 28 84 14 82C8 82 8 78 8 74Z', 'M34 62C38 44 56 38 66 60M44 63C46 52 56 48 60 61M30 60C26 50 22 44 22 40'],
+  leather: ['leather', 'leathers', 'plum', 'M20 40H80V84H20ZM34 40C34 14 66 14 66 40M20 40C28 60 72 60 80 40', ring(50, 60, 5) + 'M26 78H74'],
+  saddle: ['saddle', 'saddles', 'teal', 'M16 36C22 24 34 28 40 38C52 46 62 40 68 28C76 20 88 24 86 34C82 54 66 60 62 62V78C54 86 42 84 40 76V60C28 58 16 50 16 36Z', 'M51 82V92M44 92H58M30 40C44 54 62 52 76 34'],
+  // made things
+  pot: ['pottery', 'pots', 'teal', 'M36 14H64M40 14C42 26 38 30 30 36C12 50 16 80 34 90H66C84 80 88 50 70 36C62 30 58 26 60 14', 'M22 48H78M20 66H80M28 57L36 50L44 57L52 50L60 57L68 50L76 57'],
+  vessel: ['metalware', 'metalware', 'indigo', 'M26 30H74C74 38 66 40 66 46C80 54 80 80 64 86H36C20 80 20 54 34 46C34 40 26 38 26 30ZM34 92H66', 'M24 66H76M34 46H66M50 30V20M44 14H56M50 14V8'],
+  casting: ['metal casting', 'metal castings', 'plum', 'M18 90V60C18 44 30 40 44 40H64C66 26 74 18 86 20C94 24 92 36 84 38V90H74V66H30V90Z', 'M28 40C28 24 46 22 48 32M86 20C80 10 86 8 90 10M36 52H72M40 52C46 60 54 60 60 52' + spots([80, 28])],
+  bronze: ['icon or idol', 'icons and idols', 'green', ring(50, 28, 9) + 'M34 46C38 40 62 40 66 46L62 66H38ZM38 66C22 70 14 76 14 82H86C86 76 78 70 62 66M12 90H88', 'M40 20L44 8L50 14L56 8L60 20M34 46L22 58L36 64M66 46L78 58L64 64M26 82C36 74 64 74 74 82' + ring(50, 53, 4)],
+  mirror: ['mirror', 'mirrors', 'indigo', 'M50 8C74 8 82 24 82 38C82 54 70 68 50 68C30 68 18 54 18 38C18 24 26 8 50 8ZM44 68V92H56V68', 'M50 16C66 16 72 26 72 38C72 50 64 58 50 58C36 58 28 50 28 38C28 26 34 16 50 16M42 28L34 40M52 26L38 48'],
+  lamp: ['lamp', 'lamps', 'plum', 'M50 28V80M28 90H72M34 84H66M26 40H74C70 50 60 52 50 52C40 52 30 50 26 40ZM36 62H64', 'M26 40C22 32 26 28 28 22C32 28 34 32 28 38M74 40C70 32 74 28 76 22C80 28 82 32 76 38M50 28C44 20 48 14 50 8C52 14 56 20 50 28'],
+  jewel: ['jewellery', 'jewellery', 'magenta', 'M16 14C16 50 34 66 50 66C66 66 84 50 84 14M26 14C26 42 38 54 50 54C62 54 74 42 74 14', ring(50, 78, 10) + ring(30, 66, 5) + ring(70, 66, 5) + spots([50, 78])],
+  bangle: ['bangle or ring', 'bangles and rings', 'magenta', ring(38, 54, 28) + ring(62, 48, 28), ring(38, 54, 20) + ring(62, 48, 20)],
+  beads: ['beads', 'beads', 'teal', ring(50, 14, 6) + ring(68, 20, 6) + ring(80, 34, 6) + ring(82, 52, 6) + ring(74, 68, 6) + ring(32, 20, 6) + ring(20, 34, 6) + ring(18, 52, 6) + ring(26, 68, 6) + ring(39, 80, 6) + ring(61, 80, 6), ring(50, 90, 5)],
+  gem: ['gem', 'gems', 'indigo', 'M28 20H72L92 44L50 90L8 44ZM8 44H92', 'M28 20L36 44L50 90L64 44L72 20M36 44L50 20L64 44'],
+  stone: ['stone', 'stones', 'teal', 'M12 40L44 22L88 34L56 54ZM12 40V68L56 86V54M88 34V62L56 86', 'M24 52C34 50 36 66 46 64M66 62C72 52 76 62 82 50'],
+  jali: ['stone carving', 'stone carvings', 'indigo', 'M18 92V40C18 20 36 10 50 6C64 10 82 20 82 40V92Z', 'M50 20L64 34L50 48L36 34ZM50 48L64 62L50 76L36 62ZM36 34L26 48L36 62M64 34L74 48L64 62M36 62L28 74L36 86M64 62L72 74L64 86M50 76L42 86M50 76L58 86'],
+  wood: ['wood carving', 'wood carvings', 'green', 'M20 12H80V88H20ZM50 12V88M28 22H42V78H28ZM58 22H72V78H58Z', ring(35, 38, 5) + ring(65, 38, 5) + 'M35 44V70M65 44V70M35 58L30 52M35 58L40 52M65 58L60 52M65 58L70 52'],
+  chair: ['furniture', 'furniture', 'teal', 'M28 8V92M72 50V92M28 50H72M28 14C44 6 60 8 66 14V50M36 50V92M64 50V92', 'M36 22H60M36 32H60M36 42H60M36 72H64'],
+  toy: ['toy or doll', 'toys and dolls', 'green', 'M24 80V54C24 44 34 42 44 44H60L64 26C66 16 80 14 84 24L90 34L80 38L78 52V80M24 60V80M38 80V62H64V80M14 86H88', ring(26, 90, 5) + ring(76, 90, 5) + 'M24 50C14 52 12 60 14 68M64 26L58 20M66 34L56 36M44 44V54H58V44'],
+  puppet: ['puppet', 'puppets', 'magenta', ring(50, 34, 10) + 'M50 44C40 46 38 52 38 60C30 72 24 82 20 92H80C76 82 70 72 62 60C62 52 60 46 50 44M40 50L22 62M60 50L78 62', 'M24 6H76M50 6V24M24 6L22 62M76 6L78 62M32 74H68M28 84H72M40 30C42 20 58 20 60 30'],
+  mask: ['mask', 'masks', 'plum', 'M20 30C30 18 70 18 80 30C84 60 70 90 50 92C30 90 16 60 20 30ZM34 44C38 38 44 38 46 44C44 48 38 48 34 44M54 44C56 38 62 38 66 44C62 48 56 48 54 44M36 70C44 78 56 78 64 70C56 68 44 68 36 70M50 46V60', 'M20 30L10 14L30 22L36 6L46 18L50 4L54 18L64 6L70 22L90 14L80 30M50 26V34'],
+  painting: ['painting', 'paintings', 'green', 'M12 14H88V86H12ZM20 22H80V78H20Z', 'M30 50C40 34 58 34 66 50C58 66 40 66 30 50ZM66 50L76 38V62ZM42 44V56M50 42V58M38 48h.1'],
+  paper: ['paper', 'papers', 'teal', 'M26 10H64L78 24V90H26ZM64 10V24H78', 'M36 38H68M36 50H68M36 62H68M36 74H54'],
+  cards: ['playing cards', 'playing cards', 'plum', ring(36, 42, 26) + 'M62 34a26 26 0 1 1 -22 34', ring(36, 42, 18) + 'M36 32C40 38 40 46 36 52C32 46 32 38 36 32M66 52C70 58 70 66 66 72C62 66 62 58 66 52'],
+  basket: ['basket or cane work', 'baskets and cane work', 'green', 'M14 44H86L76 88H24ZM18 58H82M21 72H79M26 44C26 8 74 8 74 44', 'M28 44L34 88M42 44L45 88M58 44L55 88M72 44L66 88'],
+  boat: ['boat', 'boats', 'indigo', 'M8 60C22 64 78 64 92 60C86 78 72 80 50 80C28 80 14 78 8 60ZM30 60V36H70V60M24 36H76L68 24H32Z', 'M10 90C20 84 30 96 40 90C50 84 60 96 70 90C80 84 86 94 92 90M36 36V60M50 36V60M64 36V60'],
+  hut: ['hut', 'huts', 'green', 'M50 10C74 12 86 32 86 52H14C14 32 26 12 50 10ZM24 52V90M76 52V90M40 52V90M60 52V90', 'M40 62H60M40 72H60M40 82H60M50 10V52M50 10C36 24 32 38 32 52M50 10C64 24 68 38 68 52'],
+  glass: ['glass', 'glass', 'indigo', 'M28 12H72L66 50C62 60 38 60 34 50ZM50 58V86M32 90H68', 'M32 30H68M40 40h.1M50 42h.1M60 40h.1M84 20V32M78 26H90M16 60V70M11 65H21'],
+  lock: ['lock', 'locks', 'plum', 'M20 44H80V90H20ZM32 44V28C32 4 68 4 68 28V44', ring(50, 62, 6) + 'M50 68V80'],
+  scissors: ['scissors', 'scissors', 'teal', ring(28, 78, 12) + ring(72, 78, 12) + 'M34 68L68 10M66 68L32 10', spots([50, 40])],
+  sword: ['sword', 'swords', 'indigo', 'M18 10C40 20 60 40 72 62L62 70C42 54 26 34 18 10Z', 'M54 78L80 54M70 68L86 86'],
+  bat: ['cricket bat', 'cricket bats', 'green', 'M58 34L80 12L88 20L66 42M52 30L70 48L34 88C26 92 10 78 14 68Z', ring(78, 72, 9) + 'M72 66C80 68 82 74 84 78'],
+  grinder: ['wet grinder', 'wet grinders', 'teal', 'M22 34H78V62H22ZM18 62H82V90H18Z', 'M36 34C36 14 64 14 64 34M50 18V8M50 8H72M28 48H72M30 76H44M60 76h.1M68 76h.1'],
+  towel: ['towel or linen', 'towels and linens', 'indigo', 'M8 16H92M24 16V84H70V16M24 72H70M24 64H70', 'M34 30H60M34 40H60M34 50H60M70 28H80V62H70'],
+  bag: ['patchwork', 'patchwork', 'magenta', 'M14 14H86V86H14ZM38 14V86M62 14V86M14 38H86M14 62H86', ring(26, 26, 6) + 'M44 44L56 56M56 44L44 56M68 20L80 32M68 26L74 32M74 20L80 26' + ring(74, 74, 6) + 'M20 68L32 80M20 74L26 80M26 68L32 74M44 20H56V32H44ZM20 44H32V56H20ZM68 44H80V56H68ZM44 68H56V80H44Z'],
+  cocoon: ['yarn', 'yarns', 'teal', ring(46, 48, 34), 'M20 28C40 30 60 48 66 74M14 44C32 46 48 60 54 80M34 18C54 20 72 36 78 56M46 82C60 92 78 90 92 82'],
+  // sound
+  strings: ['string instrument', 'string instruments', 'plum', 'M30 64C14 64 8 78 16 88C26 96 42 90 42 74C42 68 38 64 30 64ZM36 66L84 14M42 72L90 20M84 14L82 6L92 6L94 16L90 20', ring(27, 78, 5) + 'M52 50L58 56M62 40L68 46M72 28L78 34M84 40a9 9 0 1 0 .1 0'],
+  drum: ['drum', 'drums', 'green', 'M22 26C30 20 34 20 38 26V74C34 80 30 80 22 74C14 60 14 40 22 26ZM38 26C54 16 66 18 78 28V72C66 82 54 84 38 74M78 28C84 34 86 40 86 50C86 60 84 66 78 72', 'M38 32L58 76L78 34M38 68L58 22L78 66M26 42V58'],
+  tabla: ['tabla', 'tablas', 'indigo', 'M8 44C8 34 48 34 48 44C48 54 8 54 8 44ZM8 44V60C8 88 48 88 48 60V44M56 40C56 32 90 32 90 40C90 48 56 48 56 40ZM56 40L52 84C60 90 86 90 94 84L90 40', ring(28, 44, 5) + 'M68 40H78M14 60L22 72L28 58L34 72L42 60M58 58L66 80L73 56L80 80L88 58'],
+  pipe: ['wind instrument', 'wind instruments', 'magenta', 'M14 14L20 8L68 58C78 62 88 70 92 80C88 92 80 94 72 90C64 86 60 78 58 68Z', spots([28, 24], [36, 32], [44, 40], [52, 49], [60, 58]) + 'M14 14L6 6M70 82C74 74 80 72 86 74'],
+  bugle: ['bugle', 'bugles', 'indigo', 'M8 48H62C74 48 82 40 90 28V72C82 60 74 54 62 54H8ZM26 54C26 78 62 78 62 54', 'M34 54C34 70 54 70 54 54M8 44V58M44 48V34M36 34H52'],
+  flute: ['flute', 'flutes', 'teal', 'M10 78L82 14L90 22L18 88Z', spots([30, 68], [42, 57], [52, 48], [61, 40], [70, 32]) + 'M22 40C14 34 22 26 28 32V14C34 16 38 20 38 26'],
+  tree: ['timber', 'timber', 'green', 'M46 92V56M54 92V56M50 56C22 60 14 42 26 32C22 16 40 8 50 14C60 8 78 16 74 32C86 42 78 60 50 56', 'M50 56V28M50 44L38 34M50 40L62 30M34 92H66'],
+  chalk: ['sacred clay', 'sacred clays', 'plum', 'M30 12C30 60 36 84 50 90C64 84 70 60 70 12M40 12C40 54 42 70 50 74C58 70 60 54 60 12', 'M50 20V60'],
+  garland: ['garland', 'garlands', 'magenta', ring(18, 20, 6) + ring(22, 36, 6) + ring(30, 50, 6) + ring(42, 60, 6) + ring(58, 60, 6) + ring(70, 50, 6) + ring(78, 36, 6) + ring(82, 20, 6), 'M50 68V78' + ring(50, 86, 7)],
+  cymbal: ['clapper or cymbal', 'clappers and cymbals', 'green', ring(32, 50, 22) + ring(70, 50, 22), ring(32, 50, 7) + ring(70, 50, 7) + 'M32 28C32 14 40 8 50 8M70 28C70 14 60 8 50 8M44 84L38 92M58 84L64 92M51 84V94'],
+  pith: ['pith work', 'pith work', 'teal', 'M14 88H86M20 88V60H80V88M30 60V42H70V60M40 42V28H60V42M50 28C40 20 46 12 50 6C54 12 60 20 50 28', 'M30 88V74C30 66 42 66 42 74V88M58 88V74C58 66 70 66 70 74V88M46 60V50H54V60'],
+};
+
+// The words that find each thing, in order: the first that fits wins.
+const find = [
+  // names that only look like something else
+  [/makhana/i, 'nut'], [/hill banana/i, 'banana'], [/veluthulli/i, 'onion'], [/grambu/i, 'spice'], [/tulaipanji/i, 'rice'], [/seabuckthorn/i, 'berry'], [/rasagola|rasogolla|pedha/i, 'sweets'], [/khajuri/i, 'jaggery'],
+  [/mundu chilli/i, 'chilli'], [/haldi/i, 'root'], [/large cardamom/i, 'spice'], [/chaulai/i, 'grain'], [/gollabama/i, 'saree'], [/paattirangal/i, 'jali'], [/batik/i, 'print'], [/pashmina woolen/i, 'shawl'], [/parda/i, 'cloth'],
+  [/zardalu|amchur/i, 'mango'], [/kaju apple/i, 'fruit'], [/thorkha|gongona|jotha/i, 'cymbal'], [/keradapini|gongar dunjia/i, 'leaf'],
+  [/canoe|shikara/i, 'boat'], [/nicobari hut/i, 'hut'], [/kai chutney/i, 'ant'], [/kadaknath/i, 'chicken'], [/haleem/i, 'bowl'], [/churpi|kaladi|ghee|khawa/i, 'dairy'],
+  [/soap/i, 'soap'], [/agarbathi/i, 'incense'], [/candle/i, 'candle'], [/perfume|kewda rooh/i, 'scent'], [/honey/i, 'honey'],
+  [/\boil\b/i, 'oil'], [/apong|marua apo|jou |judima|chubitchi|wine|feni|thandai/i, 'bottle'],
+  [/mirror/i, 'mirror'], [/lamp/i, 'lamp'], [/dindigul lock|aligarh tala/i, 'lock'], [/scissors/i, 'scissors'], [/sword/i, 'sword'], [/willow bat/i, 'bat'], [/wet grinder/i, 'grinder'],
+  [/namakatti/i, 'chalk'], [/maanika maalai/i, 'garland'], [/netti/i, 'pith'], [/glass beads|kavdi maal/i, 'beads'], [/glass/i, 'glass'], [/teak$/i, 'tree'],
+  [/veena|sitar|tanpura|tungbuk|serja/i, 'strings'], [/tabla/i, 'tabla'], [/dholak|dhol|maddalam|\bkham\b/i, 'drum'], [/bugle/i, 'bugle'], [/bansuri|flute|sifung/i, 'flute'], [/shehnai|nagaswaram/i, 'pipe'],
+  [/puppet|kathputli/i, 'puppet'], [/mask/i, 'mask'], [/ganjifa/i, 'cards'], [/handmade paper|sanjhi/i, 'paper'],
+  [/toy|doll|bommalu|gollabama|choppu/i, 'toy'], [/ganesh|bronze icons/i, 'bronze'],
+  [/makrana|ambaji|balua patthar/i, 'stone'], [/diamond|agate|shazar/i, 'gem'], [/bangle|pavithra ring/i, 'bangle'],
+  [/jewel|filigree|tarakasi|meenakari|thewa|silver craft|gohona/i, 'jewel'],
+  [/stone|jali work|gaura patthar/i, 'jali'], [/furniture/i, 'chair'], [/dhokra|dokra|bharewa/i, 'casting'],
+  [/pottery|terracotta|clay work|clay pot|clay idol/i, 'pot'], [/papier|paper machie/i, 'pot'], [/basohli painting|painting|pattachitra|patachitra|manjusha|pichhwai|pithora|aipan|kalamkari paint|usta kala/i, 'painting'],
+  [/metal|bell |bronzeware|bidri|brass|koftgari|iron craft|tamta|pital|paattirangal|art plate|dhatu/i, 'vessel'],
+  [/coconut shell/i, 'vessel'], [/chappal|footwear/i, 'shoe'], [/saddlery/i, 'saddle'], [/leather puppetry/i, 'puppet'], [/leather/i, 'leather'], [/jaapi|pagadi/i, 'hat'], [/socks/i, 'sock'],
+  [/patchwork|khatwa|pipli applique|parda/i, 'bag'], [/lace/i, 'lace'], [/yarn|coir|pashmina wool/i, 'cocoon'],
+  [/mat\b|mat\)|madurkathi|wagguv|kannadippaya|pattamadai/i, 'mat'], [/carpet|durr|dari\b|namda|gabba|jamakkalam|dann|hanging|thulma/i, 'rug'],
+  [/bandhani|bandhej|sungudi|batik|gharchola|pichhoda/i, 'tiedye'], [/block|print|ajrakh|kalamkari|pachhedi|rogan/i, 'print'],
+  [/embroid|kasuti|chikan|zardo|zari|kantha|phulkari|chain stitch|crewel|sozani|chamba rumal|kashidakari|sujini|sujani|poshak/i, 'needle'],
+  [/towel|furnishings|chaddar|mundu/i, 'towel'], [/muga|eri silk|silk$|silk \(logo\)|bhagalpur silk|venpattu/i, 'silk'], [/saree|patola|paithani|patta |khana$/i, 'saree'],
+  [/shawl|pashmina|tweed|pawndum|puan|hmaram|ngotekherh|phee|gamosa|gamsa|aronai|dokhona|risa|pachra|jwmgra|thorkha/i, 'shawl'],
+  [/bamboo|cane|rattan|ringal|sikki|moonj|kottan|screw pine|pani meteka/i, 'basket'],
+  [/wood|walnut|inlay|cutlery|lacquer|likhai|chikri|khatamband|tarkashi|horn|bone|carving|jotha|gongona|printing blocks|sadeli/i, 'wood'],
+  [/textile|fabric|khadi|muslin|ikat|rumal|handloom|cotton|doria|tangaliya|lanphee|nettle|fabrics/i, 'cloth'],
+  // from the ground
+  [/kala zeera/i, 'spice'], [/saffron/i, 'saffron'], [/pomello/i, 'citrus'], [/orange|narang|mandarin|lemon|lime\b|limbe|nemu|malta/i, 'citrus'],
+  [/tapioca|sago/i, 'nut'], [/marcha/i, 'rice'], [/rice|chawal|chaul|chinnor|jeeraphool|dubraj|kalajeera|thooyamalli|chak - hao|basmati/i, 'rice'],
+  [/tamarind/i, 'beans'], [/peda|laddu|rasa?gol|sandesh|barfi|bebinca|khaj|sitabhog|mihidana|bode|chhanabora|moa|palkova|panchamirtham|pootharekulu|rasabali|magji|imarti|gajak|mittai/i, 'sweets'],
+  [/jaggery|sharkara|gur\b|guda|karupatti|sakkarai/i, 'jaggery'], [/sev|bhujia|murukku|varkey/i, 'snack'], [/napham|ondla|gwkha/i, 'bowl'],
+  [/tomato/i, 'tomato'], [/kesar mango|mango|alphonso|langda|\bishad/i, 'mango'], [/banana/i, 'banana'], [/grape|thratchai|raisin/i, 'grape'], [/coconut/i, 'coconut'], [/pineapple/i, 'pineapple'],
+  [/strawberry|jamun|seabuckthorn|karonda|kokum|bedu|kaju apple/i, 'berry'], [/pomegranate|anardana/i, 'pome'], [/litchi/i, 'litchi'], [/jack ?fruit/i, 'jackfruit'], [/guava|chikoo|apple|peach|apricot|fig\b|aonla|kharek/i, 'fruit'],
+  [/chilli|mirch|hathei|khursani|vathal/i, 'chilli'], [/brinjal|bhanta|kanteimundi/i, 'brinjal'], [/bhendo|cucumber|pottuvellari/i, 'gourd'], [/onion|garlic|lahsun|poondu/i, 'onion'],
+  [/turmeric|haldi|haladi|manjal|ginger|kekir|keradapini|gongar dunjia/i, 'root'], [/coffee/i, 'coffee'], [/tea\b|orthodox|phalap/i, 'tea'],
+  [/malli|flower|marikolunthu|buransh/i, 'flower'], [/pan\b|paan|betel|vetrilai|tejpat|mehndi|coriander|ashwagandha|khardwi|narzi/i, 'leaf'],
+  [/dal\b|rajma|gram|chana|ghevada|avara|thuvara|gahat|bhat\b/i, 'beans'], [/wheat|gehu|millet|jowar|mandua|jhangora|chaulai/i, 'grain'],
+  [/cashew|makhana|supari|ellu/i, 'nut'], [/cardamom|pepper|clove|hing|pippal/i, 'spice'],
+];
+// Drawn as the nearest thing, but not counted as one.
+const notReally = /keradapini|gongar dunjia|khardwi|narzi|ashwagandha|napham|ondla|gwkha|papier|paper machie|coconut shell|sago|thulma|wall hanging|horn craft|bone craft|zari craft|sujani|bhendo|coir|amchur|makhana|usta kala|wagguv|sanjhi|pan[ie] meteka|kapadaganda|namda|gabba|chaulai|coriander|mehndi|tejpat|nettle|pachhedi|rogan/i;
+export const counts = (e) => !notReally.test(e.name);
+export function thingOf(e) {
+  for (const [re, k] of find) if (re.test(e.name)) return k;
+  return null;
+}
+
+// Every drawing in one file, used by reference from the pages. A dot is a round
+// tie with the cloth showing in the middle: --c is the colour of the cloth.
+const D = 'fill="none" stroke-linecap="round" stroke-dasharray="0 4.9"';
+const tied = (d, ink) => `<path d="${d}" ${D} stroke="${ink}" stroke-width="3.7"/><path d="${d}" ${D} stroke="var(--c)" stroke-width="1"/>`;
+export const sheet = () => `<svg xmlns="http://www.w3.org/2000/svg">${Object.entries(things).map(([k, t]) => `<symbol id="${k}" viewBox="-6 -6 112 112">${tied(t[3], '#fff')}${tied(t[4], '#ffc940')}</symbol>`).join('')}</svg>\n`;
